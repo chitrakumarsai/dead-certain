@@ -214,6 +214,7 @@ Amended 2026-11-23 for the darkroom and lightbox redesign (`docs/redesign-propos
   - Run the recorded-response journeys for each bundled repository in both themes.
   - _Requirements: 15.4, 16.1_
 - [ ] 27. Cross-cutting tests in both themes
+  - From the review of PR #49: add the Pre-Flight twin of `claim-check-verdict.spec.ts`'s focus test. Open a report link, check that the focused headline draws no ring (`outline-style: none`), press Tab and check that the next control does (`ringShows`). The kit rule (ui-kit 1.9) already covers Pre-Flight's headings.
   - Run the a11y, keyboard and refusals specs in both themes. Change the privacy test to allow the `dc-theme` write and nothing else. Update the refusals scan to the narrowed list. Re-check the budgets.
   - _Requirements: 16.1 to 16.4_
 - [ ] 28. Checkpoint, Pre-Flight redesign
