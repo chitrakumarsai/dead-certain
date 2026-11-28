@@ -50,7 +50,7 @@ This spec is implemented by the Claude Code lane. The Kiro lane writes the spec 
 6. THE Tokens_Stylesheet SHALL define the type tokens for the Document, System and Machine voices at the sizes in `.kiro/steering/design-system.md`, with the verdict headline at 36/44 and the question text at 21/28 below 768 px.
 7. THE Tokens_Stylesheet SHALL define the surface-context properties `--surface`, `--text`, `--text-soft`, `--control-border`, `--divider` and `--focus`, with Paper values as the default.
 8. WHEN an element carries `data-surface="film"`, THE Tokens_Stylesheet SHALL resolve `--surface` to `--film`, `--text` to `--bone`, `--text-soft` to `--bone-soft`, `--control-border` and `--divider` to `--bone-soft`, and `--focus` to `--focus-film`.
-9. THE Tokens_Stylesheet SHALL set `:focus-visible` to a 2 px outline in `--focus` with a 2 px offset.
+9. THE Tokens_Stylesheet SHALL set `:focus-visible` to a 2 px outline in `--focus` with a 2 px offset, except on a heading with `tabindex="-1"` (`:is(h1, h2, h3, h4, h5, h6)[tabindex="-1"]:focus-visible`), which draws none. Such a heading is a place the kit moves focus to for a screen reader (the verdict headline, a question heading, the Film title, the stale-link notice), not a control, and it is not in the Tab order. Chrome treats script focus on a freshly loaded page as focus-visible, so without the exception opening a verdict link drew a ring round the headline. A button, link, field, treeitem or other control keeps its ring. Accepted at the review of PR #49.
 10. THE Tokens_Stylesheet SHALL set `color-scheme` to `light`.
 11. THE Theme_Stylesheet SHALL remove the Tailwind default palette and off-scale spacing so that a hardcoded colour or off-scale spacing value fails to compile into a class.
 12. THE UI_Kit SHALL provide a `.figures` utility that sets `font-variant-numeric` to `tabular-nums lining-nums`, and every component that prints a monetary amount SHALL apply it.
@@ -496,7 +496,7 @@ This spec is implemented by the Claude Code lane. The Kiro lane writes the spec 
 
 #### Acceptance Criteria
 
-1. THE UI_Kit SHALL make every interactive element operable by keyboard with a visible focus ring.
+1. THE UI_Kit SHALL make every interactive element operable by keyboard with a visible focus ring. A heading focused by script with `tabindex="-1"` is not interactive and is exempt (Requirement 1.9).
 2. THE UI_Kit SHALL give every interactive element a target of at least 44 by 44 px.
 3. THE UI_Kit SHALL hold its layout from 320 px wide and at 200% zoom with zero horizontal scroll.
 4. THE UI_Kit SHALL render questions as real labelled form fields with no placeholder-only labels.
