@@ -1,5 +1,5 @@
 import { answer, encode, start } from "@dead-certain/engine";
-import type { Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 import { claimKb } from "./claim-check-engine";
 import { openClaimCheck, questionHeading } from "./claim-check-helpers";
 import { expect, test } from "./kit-fixtures";
@@ -23,8 +23,17 @@ const seeWhy = (page: Page) =>
 // Radix returns focus to the trigger when the menu closes (kit, ui-kit 13.2).
 const trigger = (page: Page) => page.locator("header [data-command-trigger]");
 
-/** Opens the menu from the focused element, filters, and runs the first match. */
+// Below 768 px the trigger sits in the Menu panel, and Ctrl+K works only
+// while that panel is open (ui-kit 38.12), so open it first.
+async function openPanel(page: Page): Promise<void> {
+	if ((page.viewportSize()?.width ?? 0) >= 768) return;
+	const menu = page.getByRole("button", { name: "Menu" });
+	if ((await menu.getAttribute("aria-expanded")) !== "true") await menu.click();
+}
+
+/** Opens the menu, filters, and runs the first match. */
 async function run(page: Page, query: string): Promise<void> {
+	await openPanel(page);
 	await page.keyboard.press("Control+k");
 	await expect(input(page)).toBeFocused();
 	await input(page).fill(query);
@@ -32,12 +41,6 @@ async function run(page: Page, query: string): Promise<void> {
 	await page.keyboard.press("Enter");
 	await expect(input(page)).toBeHidden();
 }
-
-const wideOnly = (width: number | undefined) =>
-	test.skip(
-		(width ?? 0) < 768,
-		"below 768 px the menu sits in the phone menu; the kit's spec covers it",
-	);
 
 test("the theme toggle switches the app and the choice survives a reload, in dc-theme only (16.1, 16.2)", async ({
 	page,
@@ -67,11 +70,11 @@ test("the theme toggle switches the app and the choice survives a reload, in dc-
 
 test("Ctrl+K and Cmd+K open the menu on a verdict; Escape closes it and focus returns (16.3)", async ({
 	page,
-}, testInfo) => {
-	wideOnly(testInfo.project.use.viewport?.width);
+}) => {
 	await openClaimCheck(page, VERDICT);
 	for (const chord of ["Control+k", "Meta+k"]) {
 		await seeWhy(page).focus();
+		await openPanel(page);
 		await page.keyboard.press(chord);
 		await expect(input(page), chord).toBeFocused();
 		await expect(options(page).first()).toBeVisible();
@@ -83,9 +86,9 @@ test("Ctrl+K and Cmd+K open the menu on a verdict; Escape closes it and focus re
 
 test("the menu offers start over, copy link, the rulebook and the answers (16.3)", async ({
 	page,
-}, testInfo) => {
-	wideOnly(testInfo.project.use.viewport?.width);
+}) => {
 	await openClaimCheck(page, VERDICT);
+	await openPanel(page);
 	await page.keyboard.press("Control+k");
 	// Wait for the whole list: start over, copy link, rulebook, and one Change per answer.
 	await expect(options(page)).toHaveCount(3 + Object.keys(DENIED).length);
@@ -109,8 +112,7 @@ test("the menu offers start over, copy link, the rulebook and the answers (16.3)
 test("Copy link from the menu copies, shows Link copied in the toast and the live region, and focus returns (16.3, 16.4)", async ({
 	page,
 	context,
-}, testInfo) => {
-	wideOnly(testInfo.project.use.viewport?.width);
+}) => {
 	await context.grantPermissions(["clipboard-read", "clipboard-write"]);
 	await openClaimCheck(page, VERDICT);
 	await seeWhy(page).focus();
@@ -135,8 +137,7 @@ test("Copy link from the menu copies, shows Link copied in the toast and the liv
 
 test("a Change item reopens that question, the rulebook item opens the rulebook, and Start over starts over (16.3)", async ({
 	page,
-}, testInfo) => {
-	wideOnly(testInfo.project.use.viewport?.width);
+}) => {
 	const label = claimKb.facts.cause?.label ?? "cause";
 	await openClaimCheck(page, VERDICT);
 	await run(page, `Change ${label}`);
@@ -152,3 +153,41 @@ test("a Change item reopens that question, the rulebook item opens the rulebook,
 		page.getByRole("button", { name: "Start the check" }),
 	).toBeVisible();
 });
+
+// From the review of PR #45: on a phone the toast must not hide what it reports on.
+for (const width of [390, 320])
+	test(`at ${width} px the Link copied toast covers neither the copy button nor the last line, and nothing scrolls sideways (16.4)`, async ({
+		page,
+		context,
+	}, info) => {
+		test.skip(info.project.name !== "1280", "sets its own viewport");
+		await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+		await page.setViewportSize({ width, height: 800 });
+		await openClaimCheck(page, VERDICT);
+		const copy = page.getByRole("button", {
+			name: "Copy link to this verdict",
+		});
+		await copy.click();
+		const toast = page.locator("[data-toast]");
+		await expect(toast).toContainText("Link copied");
+		const overlaps = async (other: Locator) => {
+			const [a, b] = [await toast.boundingBox(), await other.boundingBox()];
+			if (a === null || b === null) throw new Error("not rendered");
+			return (
+				a.x < b.x + b.width &&
+				b.x < a.x + a.width &&
+				a.y < b.y + b.height &&
+				b.y < a.y + a.height
+			);
+		};
+		expect(await overlaps(copy), "copy button").toBe(false);
+		await page.keyboard.press("End");
+		const last = page.getByRole("contentinfo");
+		await last.scrollIntoViewIfNeeded();
+		expect(await overlaps(last), "last line").toBe(false);
+		expect(
+			await page.evaluate(
+				() => document.documentElement.scrollWidth <= innerWidth,
+			),
+		).toBe(true);
+	});

@@ -2,8 +2,9 @@ import { answerInUi, REDUCED } from "./claim-check-engine";
 import { CLAIM_CHECK_URL, startCheck } from "./claim-check-helpers";
 import { expect, test } from "./kit-fixtures";
 
-// The answers stay in the browser: no request after load and no storage (1.4, 1.5, 10.8).
-test("a whole run makes no request after load and writes no storage", async ({
+// The answers stay in the browser: no request after load, and no storage but
+// the theme choice in dc-theme (1.4, 1.5, 10.8, 18.2).
+test("a whole run makes no request after load and writes only dc-theme", async ({
 	page,
 }) => {
 	await page.addInitScript(() => {
@@ -41,6 +42,10 @@ test("a whole run makes no request after load and writes no storage", async ({
 
 	await startCheck(page);
 	loaded = true;
+	await page
+		.getByRole("banner")
+		.getByRole("button", { name: /theme\. Switch to/ })
+		.click();
 	await answerInUi(page, REDUCED);
 	await page.getByRole("button", { name: "See why", exact: true }).click();
 	await expect(page.getByRole("tree", { name: "Proof" })).toBeVisible();
@@ -57,12 +62,12 @@ test("a whole run makes no request after load and writes no storage", async ({
 		await page.evaluate(
 			() => (window as unknown as { __writes: string[] }).__writes,
 		),
-	).toEqual([]);
+	).toEqual(["storage dc-theme"]);
 	expect(
 		await page.evaluate(() => [
-			localStorage.length,
+			Object.keys(localStorage),
 			sessionStorage.length,
 			document.cookie,
 		]),
-	).toEqual([0, 0, ""]);
+	).toEqual([["dc-theme"], 0, ""]);
 });
