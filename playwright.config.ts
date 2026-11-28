@@ -46,6 +46,16 @@ export default defineConfig({
 				colorScheme: "dark",
 			},
 		},
+		// Claim Check requirement 18.1: these specs also run dark at the two narrow widths.
+		...[390, 768].map((width) => ({
+			name: `dark-${width}`,
+			testMatch: /claim-check-(a11y|keyboard|refusals)\.spec\.ts/,
+			use: {
+				...chrome,
+				viewport: { width, height: HEIGHT },
+				colorScheme: "dark" as const,
+			},
+		})),
 	],
 	// Tests run against the built apps, never a watcher.
 	webServer: [

@@ -130,7 +130,8 @@ function App({ kb }: { kb: KnowledgeBase }) {
 			<CopyLinkContext.Provider value={copyLink}>
 				{page}
 			</CopyLinkContext.Provider>
-			<div className="pointer-events-none fixed inset-x-0 bottom-6 flex justify-center px-4">
+			{/* On a phone a fixed toast covered the copy button and the last line, so it sits in the flow there. */}
+			<div className="flex justify-center pt-6 md:pointer-events-none md:fixed md:inset-x-0 md:bottom-6 md:px-4 md:pt-0">
 				<div className="pointer-events-auto">
 					<Toast
 						message={
