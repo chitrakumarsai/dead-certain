@@ -182,10 +182,10 @@ Amended 2026-11-23 for the darkroom and lightbox redesign (`docs/redesign-propos
 - [x] 19. Verdict and X-ray screens
   - Restyle `Verdict.tsx`, `Xray.tsx` and the replay link in both themes with the dark state colours and the film material. `claim-check-verdict`, `-xray` and `-replay` pass in both themes, including the reduced-motion develop.
   - _Requirements: 17.1, 17.2, 17.3, 17.4_
-- [ ] 20. Rulebook, stale-link and 404 screens
+- [x] 20. Rulebook, stale-link and 404 screens
   - Restyle `Rulebook.tsx`, `Stale.tsx` and `NotFound.tsx` in both themes. `claim-check-pages` passes in both themes.
   - _Requirements: 17.1, 17.3_
-- [ ] 21. Cross-cutting tests in both themes
+- [x] 21. Cross-cutting tests in both themes
   - From the review of PR #47: the light theme of `claim-check-start`, `-consult` and `-rail` is covered by the 390, 768, 1280 and reduced-motion projects, which run the default light scheme, and the `dark` project reruns every spec in dark. Keep it that way: if a project gains a `colorScheme`, add the other theme explicitly.
   - Run the a11y, keyboard and refusals specs in both themes. Change the privacy test to allow the `dc-theme` write and nothing else. Update the refusals scan to the narrowed list. Re-check the budgets.
   - From the review of PR #45: run the command-menu item tests of `claim-check-commands.spec.ts` at 390 px too, through the Menu panel (they skip below 768 px today), and check that the "Link copied" toast at 390 and 320 px covers neither the copy button nor the page's last line and causes no sideways scroll.
