@@ -23,7 +23,7 @@ function Sentence({ kb, rule }: { kb: KnowledgeBase; rule: Rule }) {
 		out.push(
 			<var
 				key={m.index}
-				className="rounded-sm border border-dashed border-divider px-1 not-italic"
+				className="rounded-paper border border-dashed border-divider px-1 not-italic"
 			>
 				{labelFor(kb, m[1] ?? "").toLowerCase()}
 			</var>,
