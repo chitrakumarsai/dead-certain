@@ -1,5 +1,6 @@
 import type { Page } from "@playwright/test";
 import { expect, expectNoAxeViolations, test } from "./kit-fixtures";
+import { openLanding } from "./site-helpers";
 
 /**
  * Waits for the dialog's --dur-menu fade to finish. Axe measured contrast
@@ -31,7 +32,7 @@ test("the trigger follows the navigation and precedes the theme toggle, at 44 px
 	page,
 }, testInfo) => {
 	wideOnly(testInfo.project.use.viewport?.width);
-	await page.goto("./");
+	await openLanding(page);
 	const order = await page
 		.locator("header")
 		.locator("a, button")
@@ -62,7 +63,7 @@ test("Ctrl+K and Cmd+K open it with focus in the field; Escape closes it and foc
 	page,
 }, testInfo) => {
 	wideOnly(testInfo.project.use.viewport?.width);
-	await page.goto("./");
+	await openLanding(page);
 	for (const chord of ["Control+k", "Meta+k"]) {
 		await trigger(page).focus();
 		await page.keyboard.press(chord);
@@ -77,7 +78,7 @@ test("typing filters, the count is announced, arrows move and Enter goes", async
 	page,
 }, testInfo) => {
 	wideOnly(testInfo.project.use.viewport?.width);
-	await page.goto("./");
+	await openLanding(page);
 	await trigger(page).click();
 	await expect(input(page)).toBeFocused();
 	expect(await options(page).count()).toBeLessThanOrEqual(60);
@@ -117,7 +118,7 @@ test("typing filters, the count is announced, arrows move and Enter goes", async
 
 test("the open menu passes axe", async ({ page }, testInfo) => {
 	wideOnly(testInfo.project.use.viewport?.width);
-	await page.goto("./");
+	await openLanding(page);
 	await trigger(page).click();
 	await expect(input(page)).toBeFocused();
 	await expectSettled(page);
@@ -159,7 +160,7 @@ test.describe("on a phone", () => {
 			page,
 		}) => {
 			await page.setViewportSize({ width, height: 800 });
-			await page.goto("./");
+			await openLanding(page);
 			await page.getByRole("button", { name: "Menu" }).click();
 			const inPanel = page.locator("header [data-command-trigger]");
 			await expect(inPanel).toBeVisible();

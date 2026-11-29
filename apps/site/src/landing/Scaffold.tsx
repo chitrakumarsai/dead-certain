@@ -36,6 +36,7 @@ export function Scaffold() {
 
 	return (
 		<section
+			data-rise
 			data-print-hide
 			aria-labelledby="scaffold-heading"
 			className="my-24 rounded-card border border-border-default bg-surface-1 p-8 md:p-12"

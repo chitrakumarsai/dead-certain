@@ -30,7 +30,7 @@ export function Steps({
 		onOpenProof?.();
 	};
 	return (
-		<section aria-labelledby="steps-heading" className="pt-24">
+		<section data-rise aria-labelledby="steps-heading" className="pt-24">
 			<div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
 				<h2
 					id="steps-heading"
