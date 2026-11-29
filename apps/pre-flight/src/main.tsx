@@ -9,11 +9,12 @@ import { CHECKLIST, validateChecklists } from "./checklists";
 import { commandsFor } from "./commands";
 import { labelFor, kb as loadedKb } from "./kb";
 import { buildReport } from "./report/audit";
+import { runFor } from "./run/controller";
 import { useRun } from "./run/useRun";
 import { COPY_MARKDOWN_ID } from "./screens/CopyMarkdown";
 import { ErrorScreen } from "./screens/Errors";
 import { LoadFailure } from "./screens/LoadFailure";
-import { Report } from "./screens/Report";
+import { Report, withSlashBreak } from "./screens/Report";
 import { Start } from "./screens/Start";
 import { Steps } from "./screens/Steps";
 import { XrayReport } from "./screens/Xray";
@@ -68,7 +69,8 @@ function App({ kb }: { kb: KnowledgeBase }) {
 	let page: React.ReactNode;
 	let rail: React.ReactNode;
 	if (run.phase === "idle")
-		page = hash.startsWith("#/report") ? <Sheet>{null}</Sheet> : <Start />;
+		// An unknown sample or an unreadable repo asks for no run, so it gets the start screen.
+		page = runFor(hash).kind === "none" ? <Start /> : <Sheet>{null}</Sheet>;
 	else if (run.phase === "collecting" || run.phase === "error")
 		page = (
 			<Sheet as="section" aria-labelledby="run-heading">
@@ -76,7 +78,10 @@ function App({ kb }: { kb: KnowledgeBase }) {
 					id="run-heading"
 					className="pb-4 font-doc text-summary font-semibold"
 				>
-					{`Checking ${run.target.owner}/${run.target.name}`}
+					{withSlashBreak(
+						`Checking ${run.target.owner}/${run.target.name}`,
+						`${run.target.owner}/${run.target.name}`,
+					)}
 				</h1>
 				<Steps steps={run.steps} />
 				{run.phase === "error" && (

@@ -83,7 +83,7 @@ function ListQuestion({
 }
 
 /** The sentence, with a line-break opportunity after the slash of owner/name, so it wraps there first. */
-function withSlashBreak(sentence: string, repo: string) {
+export function withSlashBreak(sentence: string, repo: string) {
 	const at = sentence.lastIndexOf(repo);
 	const slash = repo.indexOf("/");
 	if (at < 0 || slash < 0) return sentence;

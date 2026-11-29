@@ -146,3 +146,23 @@ test("a 500 and a body that is not JSON are unreadable (8.7)", async ({
 	await expect(page.getByRole("button", { name: "Try again" })).toBeVisible();
 	await expectNoAxeViolations(page);
 });
+
+test("an error at 320 px wraps owner/name after the slash, so nothing scrolls sideways", async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 320, height: 800 });
+	await failWith(page, synthetic("rate-limit-403"));
+	await expect(heading(page)).toBeVisible();
+	const scroll = await page.evaluate(
+		() => document.documentElement.scrollWidth - window.innerWidth,
+	);
+	expect(scroll).toBe(0);
+});
+
+for (const hash of ["#/report?sample=not-a-sample", "#/report?repo=%20"])
+	test(`a report link that asks for no run (${hash}) shows the start screen`, async ({
+		page,
+	}) => {
+		await openPreflight(page, hash);
+		await expect(page.locator("#start-heading")).toBeVisible();
+	});
