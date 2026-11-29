@@ -36,7 +36,9 @@ The site does not link to the new app on its own. Add the link by hand in `apps/
 
 Claim Check works out how much of a hospital bill a sample health policy pays. It asks one question at a time, only the ones that matter, and then shows the amount paid, each deduction and the clause behind it. "See why" opens the proof of any line: the rules that fired, the facts they used and the clause each rule cites. The policy is written for this project; no real insurer's document is used.
 
-The rules come from `apps/claim-check/kb/policy.yaml`, compiled at build time. A deterministic engine decides in the browser. Nothing is sent anywhere and nothing is stored.
+The rules come from `apps/claim-check/kb/policy.yaml`, compiled at build time. A deterministic engine decides in the browser. Nothing is sent anywhere. The only thing stored is your theme choice, in `dc-theme`; your answers live in the link.
+
+It has a dark and a light theme, and Ctrl+K (Cmd+K on a Mac) opens a menu to start over, copy the verdict link, open the rulebook or change an answer.
 
 ### Getting started
 
