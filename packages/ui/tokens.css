@@ -6,6 +6,9 @@
  */
 :root {
 	color-scheme: dark;
+	/* ThemeToggle: which variant shows (requirement 40.2). */
+	--show-dark: visible;
+	--show-light: hidden;
 
 	/* Colour */
 	--lightbox: #edf2f3;
@@ -157,6 +160,8 @@
 /* Light theme: the lightbox. Film stays dark in both themes. */
 :root[data-theme="light"] {
 	color-scheme: light;
+	--show-dark: hidden;
+	--show-light: visible;
 	--bg-base: var(--lightbox);
 	--bg-surface-1: var(--paper);
 	--bg-surface-2: #f4f8f9;
@@ -188,6 +193,8 @@
 @media (prefers-color-scheme: light) {
 	:root:not([data-theme="dark"]) {
 		color-scheme: light;
+		--show-dark: hidden;
+		--show-light: visible;
 		--bg-base: var(--lightbox);
 		--bg-surface-1: var(--paper);
 		--bg-surface-2: #f4f8f9;

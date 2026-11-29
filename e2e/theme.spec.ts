@@ -167,3 +167,48 @@ for (const width of [320, 390]) {
 		await expectNoAxeViolations(page, "header");
 	});
 }
+
+// ui-kit task 17 (40.2 to 40.4, 36.2): the toggle is the same markup in both
+// themes, its name follows the theme on screen, and its width never changes.
+for (const width of [390, 768, 1280])
+	for (const start of ["dark", "light"] as const)
+		test(`at ${width} px from ${start}, the toggle's name follows the theme and its width holds`, async ({
+			page,
+		}) => {
+			await page.setViewportSize({ width, height: 800 });
+			await page.emulateMedia({ colorScheme: start });
+			await page.goto("./");
+			const header = page.getByRole("banner");
+			const named = (t: "dark" | "light") =>
+				header.getByRole("button", {
+					name:
+						t === "dark"
+							? /^Dark theme\. Switch to light theme$/
+							: /^Light theme\. Switch to dark theme$/,
+				});
+			const other = start === "dark" ? "light" : "dark";
+			await expect(named(start)).toBeVisible();
+			const before = await named(start).boundingBox();
+			await named(start).click();
+			expect(await theme(page)).toBe(other);
+			await expect(named(other)).toBeVisible();
+			const after = await named(other).boundingBox();
+			expect(after?.width).toBe(before?.width);
+		});
+
+test("every toggle on the kit page agrees, with no subscription", async ({
+	page,
+}) => {
+	await page.goto(KIT);
+	const toggles = page.getByRole("button", { name: /theme\. Switch to/ });
+	const count = await toggles.count();
+	expect(count).toBeGreaterThanOrEqual(2);
+	await toggles.last().click();
+	await expect(
+		page.getByRole("button", { name: /^Light theme\. Switch to dark theme$/ }),
+	).toHaveCount(count);
+	await toggles.first().click();
+	await expect(
+		page.getByRole("button", { name: /^Dark theme\. Switch to light theme$/ }),
+	).toHaveCount(count);
+});

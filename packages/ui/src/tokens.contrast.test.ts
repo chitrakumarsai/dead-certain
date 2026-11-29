@@ -199,7 +199,6 @@ test("both stops of the hero headline fill reach 4.5:1 on bg-base in both themes
 
 test("dark translucent pairs: wax-muted", () => {
 	const t = colourTokens("dark");
-	const base = t["bg-base"] as string;
 	const muted = over(
 		hexRgb(t.wax as string),
 		0.12,
