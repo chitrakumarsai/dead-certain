@@ -1,7 +1,8 @@
 import type { PointerEvent, ReactNode } from "react";
 
 export interface FeatureCardProps {
-	title: string;
+	/** Text, or a link whose target covers the card. */
+	title: ReactNode;
 	/** The card's heading level in the page outline. Defaults to 3. */
 	headingLevel?: 2 | 3;
 	/** An `Illustration`, drawn above the title. */

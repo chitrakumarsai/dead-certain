@@ -100,6 +100,7 @@ export {
 	applyTheme,
 	currentTheme,
 	readStoredTheme,
+	storeTheme,
 	THEME_KEY,
 	type Theme,
 } from "./theme/storage";

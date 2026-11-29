@@ -1,3 +1,4 @@
+import { FeatureCard } from "@dead-certain/ui";
 import { links } from "./config";
 
 const APPS = [
@@ -15,10 +16,15 @@ const APPS = [
 	},
 ];
 
-/** The two apps on the same engine (requirement 5.1). */
+/** The two apps on the same engine (requirements 5.1, 11.6, 14.3). */
 export function Apps() {
 	return (
-		<section data-print-hide aria-labelledby="apps-heading" className="pt-24">
+		<section
+			data-rise
+			data-print-hide
+			aria-labelledby="apps-heading"
+			className="pt-24"
+		>
 			<h2
 				id="apps-heading"
 				className="text-center font-doc text-h2 font-semibold"
@@ -27,22 +33,24 @@ export function Apps() {
 			</h2>
 			<div className="grid gap-4 pt-12 md:grid-cols-2">
 				{APPS.map((app) => (
-					<article
-						key={app.name}
-						className="relative flex flex-col gap-3 rounded-card border border-border-default bg-surface-2 p-8 highlight-inset transition-colors duration-(--dur-hover) ease-kit has-[a:hover]:border-wax"
-					>
-						<h3 className="font-doc text-h2 font-semibold">
-							{/* The whole card is the link's target; the name stays the link. */}
-							<a
-								href={app.href}
-								className="inline-flex min-h-touch items-center after:absolute after:inset-0 after:rounded-card"
-							>
-								{app.name}
-							</a>
-						</h3>
-						<p className="text-sys-body text-text-secondary">{app.does}</p>
-						<p className="text-sys-small text-text-tertiary">{app.mode}</p>
-					</article>
+					<div key={app.name} data-tilt>
+						<FeatureCard
+							hasEffects
+							title={
+								// The name stays the link; its target covers the whole card (p-6 = 24 px).
+								// 48 px, not 44: the tilt's start angle shortens the box below the fold.
+								<a
+									href={app.href}
+									className="inline-flex min-h-12 items-center font-doc text-h2 after:absolute after:-inset-6 after:rounded-card"
+								>
+									{app.name}
+								</a>
+							}
+						>
+							<p className="text-sys-body">{app.does}</p>
+							<p className="pt-2 text-text-tertiary">{app.mode}</p>
+						</FeatureCard>
+					</div>
 				))}
 			</div>
 		</section>

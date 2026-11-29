@@ -1,8 +1,8 @@
 import { expect, test } from "./kit-fixtures";
 import { escapeFromTree, openLanding, proofTree, seeWhy } from "./site-helpers";
 
-// Only its own host, and no storage or cookie (requirements 1.5, 9.5).
-test("the page requests nothing from another host and writes no storage", async ({
+// Only its own host, no cookie, and no storage but dc-theme (requirements 1.5, 9.5, 13.3).
+test("the page requests nothing from another host and writes only dc-theme", async ({
 	page,
 	baseURL,
 }) => {
@@ -38,10 +38,11 @@ test("the page requests nothing from another host and writes no storage", async 
 	await expect(proofTree(page)).toBeVisible();
 	await escapeFromTree(page);
 	await page.getByRole("button", { name: "Copy command" }).click();
+	await page.getByRole("button", { name: /theme\. Switch to/ }).click();
 	expect(elsewhere).toEqual([]);
 	expect(
 		await page.evaluate(
 			() => (window as unknown as { __writes: string[] }).__writes,
 		),
-	).toEqual([]);
+	).toEqual(["storage dc-theme"]);
 });

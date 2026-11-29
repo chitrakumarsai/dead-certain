@@ -46,11 +46,11 @@ export default defineConfig({
 				colorScheme: "dark",
 			},
 		},
-		// Claim Check 18.1 and Pre-Flight 16.1: these specs also run dark at the two narrow widths (dark covers 1280).
+		// Claim Check 18.1, Pre-Flight 16.1 and landing 13.2: these specs also run dark at the two narrow widths (dark covers 1280).
 		...[390, 768].map((width) => ({
 			name: `dark-${width}`,
 			testMatch:
-				/(claim-check-(a11y|keyboard|refusals)|preflight-(a11y|keyboard|refusals|journey))\.spec\.ts/,
+				/(claim-check-(a11y|keyboard|refusals)|preflight-(a11y|keyboard|refusals|journey)|site(-a11y|-privacy)?)\.spec\.ts/,
 			use: {
 				...chrome,
 				viewport: { width, height: HEIGHT },
