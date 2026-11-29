@@ -507,7 +507,7 @@ The design lists no items for the Kiro lane, so this plan has no handoff section
   - Close with Task_Evidence (the command menu's empty state at 390, 768 and 1280 px in both themes, and the scan's failing and passing runs).
   - _Requirements: 39.1 to 39.3_
 
-- [ ] 17. The kit renders on the server (Claude Code lane, prerequisite of `seo` task 10)
+- [x] 17. The kit renders on the server (Claude Code lane, prerequisite of `seo` task 10)
   - Make `ThemeToggle` render both variants with token-driven visibility, read the theme on press, and drop the `MutationObserver` subscription and the hidden-copy cell. Add the visibility tokens to each theme block and the system fallback in `tokens.css`. Add the `renderToString` test of requirement 40.1 for every kit component the start routes use.
   - Playwright: the toggle's name, width and behaviour at 390, 768 and 1280 px in both themes; two toggles on `/kit` agree; `theme.spec.ts` "moves nothing" still passes; the kit has no `prefers-color-scheme: dark` in its built CSS.
   - Also delete the unused `base` variable in `packages/ui/src/tokens.contrast.test.ts` (line 202, a Biome warning already on main; found at the review of PR #47).
@@ -520,25 +520,28 @@ The design lists no items for the Kiro lane, so this plan has no handoff section
   - _Requirements: 33.2, 38.5_
 
 - [ ] 11. Optional items (build last, drop first if time runs short)
-  - [ ]* 11.1 Add the fallback font metric faces
+  - **Dropped** (the human's decision, 2026-11-29, to wrap up sooner). Tasks 11.1 to 11.3 are not built, and the spec is complete without them. Requirements 31.1, 31.3 to 31.5 and 20.12 stay as targets with no task.
+  - [ ]* 11.1 (Dropped) Add the fallback font metric faces
     - Define `Plex Sans Fallback`, `Plex Serif Fallback` and `Plex Mono Fallback` in `fonts.css` on local system fonts with `size-adjust`, `ascent-override`, `descent-override` and `line-gap-override`. Measure the overrides (for example with a Playwright script that compares line boxes with the Plex faces) and record the measured values in a code comment. End each font stack with its fallback face.
     - Add a Playwright check that text in the gallery does not shift more than 1 px in line height when the Plex face swaps in.
     - Close with Task_Evidence.
     - _Requirements: 31.1_
 
-  - [ ]* 11.2 Add the print styles
+  - [ ]* 11.2 (Dropped) Add the print styles
     - Create `packages/ui/print.css` and import it last in `styles.css`. A printed verdict is one page: verdict headline, ledger and clauses; the rail, nav and buttons are hidden. The Film hides itself through `print:hidden`, not through `print.css`.
     - Add a Playwright test using `page.emulateMedia({ media: "print" })` that checks the Film is hidden (by its own `print:hidden`) and the verdict, ledger and clauses are visible. Do not compare pixels.
     - Close with Task_Evidence (screen screenshots at three widths, plus the print-emulated page).
     - _Requirements: 20.12, 31.3_
 
-  - [ ]* 11.3 Measure `ProofTree` key-to-paint time on 200 nodes
+  - [ ]* 11.3 (Dropped) Measure `ProofTree` key-to-paint time on 200 nodes
     - Add a Playwright test on the 200-node specimen that records a trace around an arrow-key press and checks key press to next paint is under 50 ms. Keep the 200-node specimen in the gallery either way.
     - Close with Task_Evidence, and attach the trace to the pull request, not the repository.
     - _Requirements: 31.4, 31.5_
 
 ## Notes
 
+- Review of PR #72 (Kiro, 2026-11-29, after merge): task 17 ticked. Evidence: CI `check` green (PR reports `pnpm check` 1,982 passed, 0 Biome warnings, full e2e 2,472 passed). On `main` I ran `ssr.test.tsx` and `tokens.contrast.test.ts` (99 passed) and Biome on `packages/ui` (clean); `tokens.css` has no `prefers-color-scheme: dark`. The toggle renders both variants with `visibility` tokens, has no `aria-label`, and reads the theme on press, as 40.2 to 40.4 ask. Deviation, accepted: no screenshots, since the appearance is unchanged and the Playwright specs cover each width and theme. Not verified locally: the Playwright specs (ports 4173 to 4175 were in use, so CI is the authority).
+- Tasks 11.1 to 11.3 and 11 are dropped by the human's decision (2026-11-29). They stay unticked and are marked dropped.
 - Re-review of PR #29 at `c90ae20` (Kiro, 2026-11-23): 13.4, 13.1, 13.2 and 13 ticked. Evidence: the phone path at 320 and 390 px (trigger in the Menu panel, dialog, axe, Escape and focus return, no overflow), Home and End and an `onSelect` item on `kit/shell.html`, `visibleCommands` cutting 70 to the first 60, and the open-menu axe test in the dark and light projects. Non-blocking: axe runs while the dialog's 150 ms fade is still in progress, and one local run failed `color-contrast` on one node (it passed 104 of 104 repeats afterwards), so wait for opacity 1 before axe.
 - Review of PR #29 (Kiro, 2026-11-23): 13.3 ticked. 13.1 and 13.2 stay unticked until task 13.4 lands (phone placement, Home and End, `onSelect`, the 60-item cut). Accepted deviations are in requirements 36.7 and 38.11 to 38.13: the trigger in the Menu panel on phones with the shortcut live only while it is open, a fade on open only, and landing commands left to landing 9.1.
 
