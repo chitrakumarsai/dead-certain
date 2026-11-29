@@ -206,7 +206,6 @@ export function checkPage(
 	return items;
 }
 
-/** The sitemap lists exactly the indexable pages, each with a built file (requirement 8.3). */
 /** Built pages the build prerenders (seo 9.8). */
 export const PRERENDERED: ReadonlySet<string> = new Set([
 	"index.html",
@@ -230,6 +229,7 @@ export function checkPrerendered(html: string, builtPath: string): Item[] {
 	return items;
 }
 
+/** The sitemap lists exactly the indexable pages, each with a built file (requirement 8.3). */
 export function checkSitemap(
 	xml: string,
 	exists: (builtPath: string) => boolean,
