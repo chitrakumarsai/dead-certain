@@ -43,10 +43,7 @@ export function Start({ onStart }: { onStart: () => void }) {
 				aria-labelledby="start-heading"
 				className="flex flex-col items-center pt-12 text-center md:pt-16"
 			>
-				<h1
-					id="start-heading"
-					className="max-w-3xl font-doc text-display font-semibold"
-				>
+				<h1 id="start-heading" className="font-doc text-display font-semibold">
 					{HEADING}
 				</h1>
 				<p className="max-w-column pt-6 text-sys-body text-text-secondary">

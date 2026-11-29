@@ -32,9 +32,9 @@ export function commandsFor({
 		items.push(
 			{
 				id: "export",
-				label: "Export the report as Markdown",
+				label: "Copy report as Markdown",
 				group: "Actions",
-				keywords: "copy markdown",
+				keywords: "export markdown",
 				onSelect: exportMarkdown,
 			},
 			{

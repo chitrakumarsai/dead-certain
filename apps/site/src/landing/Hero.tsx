@@ -124,7 +124,7 @@ export function Hero({
 	}, []);
 	const intro = (
 		<div className="bg-hero -mx-4 px-4 pt-16 pb-16 text-center md:-mx-6 md:px-6 md:pt-24">
-			<h1 className="mx-auto max-w-3xl font-doc text-display font-semibold text-hero-fill">
+			<h1 className="mx-auto font-doc text-display font-semibold text-hero-fill">
 				{HEADLINE}
 			</h1>
 			<p className="mx-auto max-w-column pt-6 text-sys-body text-text-secondary">
