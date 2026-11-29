@@ -62,12 +62,9 @@ export function Start() {
 		<div className="mx-auto w-full max-w-page">
 			<section
 				aria-labelledby="start-heading"
-				className="flex flex-col items-center pt-12 text-center md:pt-20"
+				className="flex flex-col items-center pt-12 text-center md:pt-16"
 			>
-				<h1
-					id="start-heading"
-					className="max-w-3xl font-doc text-display font-semibold"
-				>
+				<h1 id="start-heading" className="font-doc text-display font-semibold">
 					Check a repository before you submit it
 				</h1>
 				<p className="max-w-column pt-6 text-sys-body text-text-secondary">

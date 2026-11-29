@@ -39,10 +39,13 @@ function App({ kb }: { kb: KnowledgeBase }) {
 	);
 	// A copy confirmation belongs to the run it was made on; a new run drops it (14.4).
 	const runId = run.phase === "report" ? run.runId : -1;
-	const [toast, setToast] = useState<{ runId: number; message: string } | null>(
-		null,
-	);
-	const notify = (message: string) => setToast({ runId, message });
+	const [toast, setToast] = useState<{
+		runId: number;
+		message: string;
+		ok: boolean;
+	} | null>(null);
+	const notify = (message: string, ok = true) =>
+		setToast({ runId, message, ok });
 	const onOpen = (item: LineItem) => {
 		if (run.phase === "report") setOpen({ runId: run.runId, fact: item.fact });
 	};
@@ -141,7 +144,7 @@ function App({ kb }: { kb: KnowledgeBase }) {
 				await navigator.clipboard.writeText(location.href);
 				notify("Link copied");
 			} catch {
-				notify("Copy the link from the address bar");
+				notify("Copy the link from the address bar", false);
 			}
 		},
 		goToGroup: (id) => document.getElementById(id)?.focus(),
@@ -162,7 +165,7 @@ function App({ kb }: { kb: KnowledgeBase }) {
 						message={
 							toast !== null && toast.runId === runId ? toast.message : null
 						}
-						isConfirmed
+						isConfirmed={toast?.ok ?? false}
 						onDismiss={() => {
 							setToast(null);
 							// Dismiss takes the focused button away; focus goes to the copy button.

@@ -84,7 +84,7 @@ test("on a report the menu offers another audit, export, copy link, each group a
 	const labels = await options(page).allTextContents();
 	for (const label of [
 		"Audit another repository",
-		"Export the report as Markdown",
+		"Copy report as Markdown",
 		"Copy link to this report",
 		"Audit chitrakumarsai/dead-certain",
 		...groups.map((g) => `Go to ${g}`),
