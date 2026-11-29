@@ -7,8 +7,8 @@ import {
 	undecidedReplies,
 } from "./preflight-helpers";
 
-// No storage, no cookie, no request to any host but api.github.com, no Authorization header (1.5, 1.6).
-test("a whole run writes no storage and sends nothing but the four GitHub requests", async ({
+// No storage but dc-theme, no cookie, no request to any host but api.github.com, no Authorization header (1.5, 1.6, 16.2).
+test("a whole run writes only dc-theme and sends nothing but the four GitHub requests", async ({
 	page,
 	context,
 }) => {
@@ -59,18 +59,19 @@ test("a whole run writes no storage and sends nothing but the four GitHub reques
 		.getByRole("button", { name: "chitrakumarsai/dc-sample-warnings" })
 		.click();
 	await expect(summary(page)).toBeFocused();
+	await page.getByRole("button", { name: /theme\. Switch to/ }).click();
 
 	expect(bad).toEqual([]);
 	expect(
 		await page.evaluate(
 			() => (window as unknown as { __writes: string[] }).__writes,
 		),
-	).toEqual([]);
+	).toEqual(["storage dc-theme"]);
 	expect(
 		await page.evaluate(() => [
-			localStorage.length,
+			Object.keys(localStorage),
 			sessionStorage.length,
 			document.cookie,
 		]),
-	).toEqual([0, 0, ""]);
+	).toEqual([["dc-theme"], 0, ""]);
 });

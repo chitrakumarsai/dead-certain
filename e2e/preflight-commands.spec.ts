@@ -1,4 +1,4 @@
-import type { Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 import { expect, test } from "./kit-fixtures";
 import { openPreflight, summary } from "./preflight-helpers";
 
@@ -138,3 +138,66 @@ test("a group item focuses its heading, a sample item audits it, and another aud
 		page.getByRole("button", { name: "Run the checks" }),
 	).toBeVisible();
 });
+
+// From the review of PR #56: a refused clipboard says where the link is, with no success icon.
+test("a refused clipboard says to copy the link from the address bar, with no success icon (14.4)", async ({
+	page,
+}) => {
+	await page.addInitScript(() => {
+		navigator.clipboard.writeText = () =>
+			Promise.reject(new DOMException("denied", "NotAllowedError"));
+	});
+	await openReport(page);
+	await run(page, "copy link");
+	await expect(toast(page)).toContainText("Copy the link from the address bar");
+	// The success icon is the toast's own svg; Dismiss draws its own inside the button.
+	await expect(toast(page).locator(":scope > svg")).toHaveCount(0);
+});
+
+test("a new run clears the toast (14.4)", async ({ page, context }) => {
+	await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+	await openReport(page);
+	await run(page, "copy link");
+	await expect(toast(page)).toContainText("Link copied");
+	await run(page, "dc-sample-warnings");
+	await expect(page).toHaveURL(/sample=dc-sample-warnings/);
+	await expect(summary(page)).toBeVisible();
+	await expect(toast(page)).toHaveCount(0);
+});
+
+// From the review of PR #56: on a phone the toast must not hide what it reports on.
+for (const width of [390, 320])
+	test(`at ${width} px the Report copied toast covers neither the copy button nor the last line, and nothing scrolls sideways (14.4)`, async ({
+		page,
+		context,
+	}, info) => {
+		test.skip(info.project.name !== "1280", "sets its own viewport");
+		await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+		await page.setViewportSize({ width, height: 800 });
+		await openReport(page);
+		const copy = page.getByRole("button", { name: "Copy report as Markdown" });
+		await copy.click();
+		await expect(toast(page)).toContainText("Report copied");
+		const overlaps = async (other: Locator) => {
+			const [a, b] = [
+				await toast(page).boundingBox(),
+				await other.boundingBox(),
+			];
+			if (a === null || b === null) throw new Error("not rendered");
+			return (
+				a.x < b.x + b.width &&
+				b.x < a.x + a.width &&
+				a.y < b.y + b.height &&
+				b.y < a.y + a.height
+			);
+		};
+		expect(await overlaps(copy), "copy button").toBe(false);
+		const last = page.getByRole("contentinfo");
+		await last.scrollIntoViewIfNeeded();
+		expect(await overlaps(last), "last line").toBe(false);
+		expect(
+			await page.evaluate(
+				() => document.documentElement.scrollWidth <= innerWidth,
+			),
+		).toBe(true);
+	});

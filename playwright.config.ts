@@ -50,7 +50,7 @@ export default defineConfig({
 		...[390, 768].map((width) => ({
 			name: `dark-${width}`,
 			testMatch:
-				/(claim-check-(a11y|keyboard|refusals)|preflight-journey)\.spec\.ts/,
+				/(claim-check-(a11y|keyboard|refusals)|preflight-(a11y|keyboard|refusals|journey))\.spec\.ts/,
 			use: {
 				...chrome,
 				viewport: { width, height: HEIGHT },
