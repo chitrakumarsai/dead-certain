@@ -39,7 +39,7 @@ test("the trigger follows the navigation and precedes the theme toggle, at 44 px
 			all.map((el) =>
 				el.hasAttribute("data-command-trigger")
 					? "trigger"
-					: el.getAttribute("aria-label")?.includes("theme")
+					: el.textContent?.includes("Switch to")
 						? "toggle"
 						: "link",
 			),
