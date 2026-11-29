@@ -31,6 +31,8 @@ test("with nothing stored the room follows the system, and dark is the default",
 test("the choice persists across a reload and is applied before first paint", async ({
 	page,
 }) => {
+	// The kit page's axe run alone takes about 15 s; under a full parallel run it nears 30.
+	test.slow();
 	await page.goto(KIT);
 	await page
 		.getByRole("banner")

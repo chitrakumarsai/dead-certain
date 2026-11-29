@@ -14,6 +14,16 @@ test("a broken knowledge base shows the notice and keeps the page", async ({
 		replaced ||= broken !== body;
 		await route.fulfill({ response, body: broken });
 	});
+	// A broken knowledge base fails the build's prerender, so the page it can
+	// reach is a client render into an empty #root (seo 9.3).
+	await page.route("**/dead-certain/", async (route) => {
+		const response = await route.fetch();
+		const body = (await response.text()).replace(
+			/<div id="root">[\s\S]*<\/div>(\s*<\/body>)/,
+			'<div id="root"></div>$1',
+		);
+		await route.fulfill({ response, body });
+	});
 	await page.goto("./");
 	expect(replaced, "found the knowledge base in a chunk").toBe(true);
 	await expect(

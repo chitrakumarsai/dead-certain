@@ -10,8 +10,18 @@ export const PRE_FLIGHT_URL = "http://localhost:4175/dead-certain/pre-flight/";
 const HEIGHT = 900;
 const chrome = devices["Desktop Chrome"];
 
+const env = (
+	globalThis as { process?: { env: Record<string, string | undefined> } }
+).process?.env;
+
 export default defineConfig({
 	testDir: "e2e",
+	// Locally, two workers keep a laptop usable while another agent runs too; CI
+	// runs the full suite on every pull request. PW_WORKERS overrides it.
+	workers: env?.CI ? undefined : Number(env?.PW_WORKERS ?? 2),
+	// CI runners are slow enough that a keyboard shortcut can land before its
+	// listener; one retry there, and Playwright reports such a test as flaky.
+	retries: env?.CI ? 1 : 0,
 	forbidOnly: true,
 	use: { baseURL: SITE_URL },
 	// The design's three evidence widths, plus reduced motion at the widest.
@@ -50,7 +60,7 @@ export default defineConfig({
 		...[390, 768].map((width) => ({
 			name: `dark-${width}`,
 			testMatch:
-				/(claim-check-(a11y|keyboard|refusals)|preflight-(a11y|keyboard|refusals|journey)|site(-a11y|-privacy)?)\.spec\.ts/,
+				/(claim-check-(a11y|keyboard|refusals)|preflight-(a11y|keyboard|refusals|journey)|site(-a11y|-privacy)?|prerender)\.spec\.ts/,
 			use: {
 				...chrome,
 				viewport: { width, height: HEIGHT },

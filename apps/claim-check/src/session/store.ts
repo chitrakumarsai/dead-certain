@@ -221,8 +221,9 @@ export function step(view: ViewState): Step {
  * change on the check route, and read again when the user changes it.
  */
 export function useSession(kb: KnowledgeBase, onCheckRoute: boolean) {
+	// The build prerenders with no location: the start route (seo 9.3).
 	const [view, dispatch] = useReducer(reducer, kb, (k) =>
-		init(k, location.hash),
+		init(k, typeof location === "undefined" ? "" : location.hash),
 	);
 	useEffect(() => {
 		if (onCheckRoute) writeFragment(view.session);
