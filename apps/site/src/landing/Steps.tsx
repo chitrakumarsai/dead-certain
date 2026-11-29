@@ -32,13 +32,10 @@ export function Steps({
 	return (
 		<section data-rise aria-labelledby="steps-heading" className="pt-24">
 			<div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-				<h2
-					id="steps-heading"
-					className="max-w-xl font-doc text-h2 font-semibold"
-				>
+				<h2 id="steps-heading" className="font-doc text-h2 font-semibold">
 					From rulebook to verdict
 				</h2>
-				<p className="max-w-md text-sys-body text-text-secondary">
+				<p className="text-sys-body text-text-secondary">
 					Three steps, and only the first uses a language model. A person checks
 					its output before anything ships.
 				</p>
