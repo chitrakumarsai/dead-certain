@@ -92,20 +92,20 @@ This plan builds the landing page in `apps/site` in TypeScript strict mode. The 
 
 Amended 2026-11-23 for the darkroom and lightbox redesign (`docs/redesign-proposal.md`, approved by the human on 2026-11-23: JSON-LD Organization, no new dependencies). Implemented by **Claude Code lane. Not implemented in the Kiro session that wrote this.** Depends on `ui-kit` tasks 12 to 14. Run after `ui-kit` tasks 12 to 14, one at a time, in this order. Each task ends with Task_Evidence in both themes: screenshots at 390, 768 and 1280 px, a clean console, zero axe violations and `pnpm check`. Read `.kiro/steering/design-system.md` and `docs/redesign-proposal.md` first.
 
-- [ ] 9. Landing page redesign
-  - [ ] 9.1 Theme and shell
+- [x] 9. Landing page redesign
+  - [x] 9.1 Theme and shell
     - Use the kit's `ThemeToggle` and command trigger in the page's shell. Pass `CommandMenu` its items (sections, apps, rulebook, repository, theme), at most about 60. No colour of the page's own.
     - _Requirements: 11.1, 11.7_
-  - [ ] 9.2 Hero visuals and landing-only motion
+  - [x] 9.2 Hero visuals and landing-only motion
     - Hero radial glow, headline fill, graph-paper grid and film grain through kit tokens; h1 at opacity 0.01 with blur-in; one fade and 16 px rise per section; tilt with `animation-timeline: view()` where supported; spotlight and shine. Reduced motion shows everything in place. Lighthouse is a manual check, not a CI step.
     - _Requirements: 11.2, 11.3, 11.4, 11.5, 11.8_
-  - [ ] 9.3 Sections in both themes
+  - [x] 9.3 Sections in both themes
     - Steps, the two app cards (`FeatureCard`), the scaffold block, the footer and the 404 page, with `Pill` and `Kbd` where they help. The hero proof stays the real engine's.
     - _Requirements: 11.6_
   - [x] 9.4 SEO (moved to the `seo` spec, not done here)
     - Ticked only so that task 9 can close: nothing is owed in this file. Moved to `.kiro/specs/seo/tasks.md` (tasks 1 to 9, prerender 10 to 13, rulebook pages 14 and 15) on 2026-11-26, by the owner's decision. Do not do it here. The work is tracked in the `seo` spec.
     - _Requirements: moved with requirement 12_
-  - [ ] 9.5 Tests
+  - [x] 9.5 Tests
     - Mirror the storage exception in `lane.test.ts`; run the page in both themes and the reduced-motion project; the no-request and storage-write test allows `dc-theme` only; the head-tag build test is the `seo` spec's `seo:check` (tasks 1 to 6 there), not a second one here.
     - _Requirements: 13.1, 13.2, 13.3_
 
