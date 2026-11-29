@@ -45,7 +45,7 @@ Scope: the start screen, the collector contract, live collection steps, the repo
 #### Acceptance Criteria
 
 1. THE Pre_Flight SHALL serve two screens chosen by the fragment route, so that deep links work on static hosting: the start screen at `#/` and the Report at `#/report?repo=<owner/name>` or `#/report?sample=<id>`.
-2. WHEN the fragment route matches neither screen, THE Pre_Flight SHALL show the start screen.
+2. WHEN the fragment route matches neither screen, or is a Report route that asks for no run (an unknown `sample` id, or a `repo` value that is not a readable Target), THE Pre_Flight SHALL show the start screen, with no message and no request (accepted at the review of PR #61).
 3. THE Pre_Flight SHALL render every screen inside the UI_Kit `AppShell` with the app name "Pre-Flight" and the one navigation entry "Pre-Flight".
 4. THE Pre_Flight SHALL load the Knowledge_Base from the compiled JSON of `pnpm dc build` and SHALL NOT parse YAML or compile rules in the browser.
 5. THE Pre_Flight SHALL make no network request except the Collector's requests to `https://api.github.com/`, and SHALL load no third-party font, script or style.
