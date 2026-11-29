@@ -72,28 +72,29 @@ This plan makes the three public pages findable and previewable, in four pull re
 - [x] 9. Checkpoint, OG images
   - Run `pnpm check`, `pnpm test:props`, `pnpm build`, `pnpm seo:check` and `pnpm e2e`. Attach the three PNGs at full size with their byte sizes. Open the pull request on `cc/phase7-seo-og`. Kiro reviews it against this spec.
 
-- [ ] 10. Prerender gate and the landing page
+- [x] 10. Prerender gate and the landing page
   - Confirm the prerequisites listed in the Overview. Add `entry-server.tsx` for the landing page and `scripts/prerender.ts` (SSR build, render, splice into `#root`). Change `main.tsx` to the `hydrateRoot` or `createRoot` choice of the design. Compute the Hero verdict on the server through the Hero_Module. The page holds no `dangerouslySetInnerHTML`.
-  - Playwright: with JavaScript disabled the page shows the headline, the verdict, the steps and the app links; no hydration warning at 390, 768 and 1280 px in the dark, light and reduced-motion projects; two builds give byte-identical HTML.
+  - Playwright: with JavaScript disabled the page shows the headline, the verdict, the steps and the app links, **and each is at full opacity** (`toBeVisible` ignores opacity, so assert `toHaveCSS("opacity", "1")` on each `[data-rise]` section); no hydration warning at 390, 768 and 1280 px in the dark, light and reduced-motion projects. Byte-identical HTML from two builds is checked by hand with `cmp` and reported in the pull request (amended 2026-11-30; no test).
   - _Requirements: 9.1 to 9.6_
 
-- [ ] 11. Prerender Claim Check and Pre-Flight
+- [x] 11. Prerender Claim Check and Pre-Flight
   - Repeat task 10 for the two apps' start routes. A hash route (`#/report?repo=…`, `#/?r=`) is still client-rendered with `createRoot`, and a Playwright test opens one and checks it renders correctly with no warning. Extend the Seo_Check with the `<h1>` count and a non-empty `#root`.
   - _Requirements: 9.2 to 9.6, 9.8, 8.2_
 
-- [ ] 12. Budgets, accessibility and Lighthouse
+- [ ] 12. Budgets, accessibility and Lighthouse (**Lighthouse pending, human**)
   - Run axe on the three prerendered pages in both themes. Re-check the bundle and layout-shift budgets of the landing page and the apps. Run Lighthouse once by hand on the prerendered landing page, and record its LCP element and mobile score in the pull request. Do not add Lighthouse to CI.
+  - Axe and layout shift are covered by `site-a11y`, `claim-check-a11y`, `preflight-a11y`, `site-budgets`, `claim-check-budgets` and `preflight-budgets`, which run against the prerendered builds (light in the width projects, dark in `dark`, `dark-390` and `dark-768`). Open: the human posts the Lighthouse mobile score (95 or more) and the LCP element on #75, then Kiro ticks this task. Task 13's Lighthouse result is the same item.
   - _Requirements: 9.4, 9.7_
 
-- [ ] 13. Checkpoint, prerender
-  - Run `pnpm check`, `pnpm test:props`, `pnpm build`, `pnpm seo:check`, `pnpm dc validate`, `pnpm dc golden` and `pnpm e2e`. Attach the JavaScript-off screenshots of the three pages at the three widths and the Lighthouse result. Open the pull request on `cc/phase7-seo-prerender`. Kiro reviews it against this spec.
+- [x] 13. Checkpoint, prerender
+  - Run `pnpm check`, `pnpm test:props`, `pnpm build`, `pnpm seo:check`, `pnpm dc validate`, `pnpm dc golden` and `pnpm e2e`. Attach the JavaScript-off screenshots of the three pages at the three widths (amended 2026-11-30: `e2e/prerender.spec.ts` writes them to its test output folder; attaching to the PR is optional) and the Lighthouse result. Open the pull request on `cc/phase12-seo-prerender` (amended 2026-11-30: the branch that was used; `phase7` is not kept). Kiro reviews it against this spec.
 
-- [ ] 14. Static rulebook pages (own pull request, after task 13 is merged)
+- [ ]* 14. (Dropped) Static rulebook pages (own pull request, after task 13 is merged)
   - Extract the clause list of each app's Rulebook screen into a component shared by the screen and the static page. Add the keys `policy` and `checklist` to `PAGES` (paths `claim-check/policy/` and `pre-flight/checklist/`, title and description in the form of requirement 3, no counts, the app's `ogImage`), their `WebPage` JSON-LD with `isPartOf` the app's `WebApplication`, the sitemap entries, and the build step that prerenders each. Link each from its app's rulebook screen. If a knowledge base or a rulebook must change, stop and ask.
   - Playwright: each page shows every clause verbatim by id, has one `<h1>`, passes axe in both themes at 390, 768 and 1280 px, makes no request, and the app's hash route still works.
   - _Requirements: 10.1 to 10.5, 6.4, 8.2_
 
-- [ ] 15. Checkpoint, rulebook pages
+- [ ]* 15. (Dropped) Checkpoint, rulebook pages
   - Run `pnpm check`, `pnpm test:props`, `pnpm build`, `pnpm seo:check` and `pnpm e2e`. Attach the two pages in both themes at the three widths. Open the pull request on `cc/phase7-seo-rulebook`. Kiro reviews it against this spec.
 
 ## Notes
@@ -105,3 +106,6 @@ This plan makes the three public pages findable and previewable, in four pull re
 - If time runs short, drop task 14 and 15 first, then 12's Lighthouse note. Tasks 1 to 7 are small and cost nothing at run time, so they go first.
 - The `robots.txt` is inert on the project URL (requirement 5.4). The sitemap is submitted to the search console by the human.
 - The Kiro lane's review of each pull request checks every requirement against the evidence, and amends this spec if it accepts a deviation.
+- Review of PR #75 (Kiro, 2026-11-30, after the merge): task 11 ticked. Tasks 10 and 13 were held for a defect, fixed in #76 and ticked below; task 12 stays open. **Defect (task 10, requirement 9.5), now fixed:** with JavaScript off and motion allowed, `[data-rise]:not([data-risen])` holds Steps, Apps and Scaffold at `opacity: 0.01`, because only `main.tsx` sets `data-risen`. The JS-off specs pass because `toBeVisible` ignores opacity. Claude Code fixes it (scope the hide rule to a script-running state) and adds the opacity assertion above. **Task 12** also waits for the human's Lighthouse mobile score (95 or more) and LCP element on #75: Lighthouse pending. Accepted deviations: byte-identical builds checked by `cmp` and not by a test (9.6); the branch name `cc/phase12-seo-prerender`; JS-off screenshots in the test output folder; `AppShell` renders both header rows and CSS picks one (ui-kit design amended). Tasks 14 and 15 and requirement 10 are dropped by the human's decision (2026-11-29).
+- Process, from the human (2026-11-29): CI retries a failed test once and still reports flaky tests; local Playwright uses 2 workers (`PW_WORKERS` overrides); Claude Code pull requests merge on green CI and Kiro reviews afterwards.
+- Review of PR #76 (Kiro, 2026-11-30, after the merge): the 9.5 defect is fixed, so tasks 10 and 13 are ticked. The hide rule sits inside `@media (scripting: enabled)`, the JS-off landing test asserts opacity 1 on every `[data-rise]` section, `prerender.spec` covers a Pre-Flight `#/report?sample=` route rendered afresh, and `checkSitemap`'s doc comment is back. Task 12 stays open: Lighthouse pending, human.
