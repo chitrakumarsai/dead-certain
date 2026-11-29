@@ -210,7 +210,7 @@ Amended 2026-11-23 for the darkroom and lightbox redesign (`docs/redesign-propos
 - [x] 25. X-ray, export and errors
   - Restyle the open X-ray (film material), the Markdown export and each error screen in both themes. The reduced-motion develop still passes.
   - _Requirements: 15.1, 15.2_
-- [ ] 26. Journeys in both themes
+- [x] 26. Journeys in both themes
   - Run the recorded-response journeys for each bundled repository in both themes.
   - _Requirements: 15.4, 16.1_
 - [ ] 27. Cross-cutting tests in both themes

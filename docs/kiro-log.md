@@ -631,3 +631,8 @@ Two were accepted as they are: `UNKNOWN_ERROR` is unreachable from parsed input,
   - The heading fix is right: `withSlashBreak` is exported from `Report.tsx` and reused, so the break rule has one source. Nothing changes for names that fit.
   - X-ray, export and the four error kinds: no change, accepted under 15.1 as in task 24.
   - Not verified: the 36 screenshots (attached; I did not open them); the error heading wrap by eye at 390 and 320 px; the X-ray on film in both themes by eye.
+
+- Review of PR #64 (`cc/phase9-preflight-journeys`, head `7ae3379`, pre-flight-app task 26, requirements 15.4 and 16.1), on `kiro/22-preflight-journeys-review`. No hook ran. Approved and task 26 ticked.
+  - Run in a worktree of the PR head (based on `main` at the merge of #61) after `pnpm dc build`: `preflight-journey` 21 passed, 3 repositories in each of 7 projects (390, 768, 1280, reduced-motion, dark, `dark-390`, `dark-768`). `playwright --list` shows 2,549 tests, as the PR says, and the Claim Check a11y, keyboard and refusals specs still run in the two new dark projects.
+  - The change is one `testMatch` line in `playwright.config.ts`; no app code. It closes 16.1 for the journey spec in both themes at every width.
+  - Not verified: that the dark projects render dark by eye (I relied on the PR's `rgb(7, 19, 26)` reading); `pnpm check` and the full `pnpm e2e`; CI on the PR head had not finished at review. Pre-Flight's a11y, keyboard and refusals specs in dark at 390 and 768 stay with task 27.
