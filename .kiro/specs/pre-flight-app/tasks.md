@@ -213,7 +213,7 @@ Amended 2026-11-23 for the darkroom and lightbox redesign (`docs/redesign-propos
 - [x] 26. Journeys in both themes
   - Run the recorded-response journeys for each bundled repository in both themes.
   - _Requirements: 15.4, 16.1_
-- [ ] 27. Cross-cutting tests in both themes
+- [x] 27. Cross-cutting tests in both themes
   - From the review of PR #49: add the Pre-Flight twin of `claim-check-verdict.spec.ts`'s focus test. Open a report link, check that the focused headline draws no ring (`outline-style: none`), press Tab and check that the next control does (`ringShows`). The kit rule (ui-kit 1.9) already covers Pre-Flight's headings.
   - From the review of PR #56, accepted into this task at the review of PR #58: add the tests for the refused-clipboard link (the toast says "Copy the link from the address bar" and shows no success icon), for a new run clearing the toast, and for the toast at 390 and 320 px covering neither the copy button nor the last line with no sideways scroll (the Claim Check test in `claim-check-commands.spec.ts` is the model).
   - Run the a11y, keyboard and refusals specs in both themes. Change the privacy test to allow the `dc-theme` write and nothing else. Update the refusals scan to the narrowed list. Re-check the budgets.
