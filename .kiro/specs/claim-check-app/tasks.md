@@ -190,7 +190,7 @@ Amended 2026-11-23 for the darkroom and lightbox redesign (`docs/redesign-propos
   - Run the a11y, keyboard and refusals specs in both themes. Change the privacy test to allow the `dc-theme` write and nothing else. Update the refusals scan to the narrowed list. Re-check the budgets.
   - From the review of PR #45: run the command-menu item tests of `claim-check-commands.spec.ts` at 390 px too, through the Menu panel (they skip below 768 px today), and check that the "Link copied" toast at 390 and 320 px covers neither the copy button nor the page's last line and causes no sideways scroll.
   - _Requirements: 18.1 to 18.4_
-- [ ] 22. Checkpoint, Claim Check redesign
+- [x] 22. Checkpoint, Claim Check redesign
   - Run `pnpm check`, `pnpm test:props`, `pnpm build`, `pnpm dc validate`, `pnpm dc golden` and `pnpm e2e`. Attach the five screens in both themes at the three widths and the reduced-motion X-ray. Open the pull request. Kiro reviews it against this spec.
 
 ## Notes
