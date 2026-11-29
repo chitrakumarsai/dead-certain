@@ -17,9 +17,13 @@
 	.hero-blur-in {
 		animation: dc-blur-in var(--dur-xray) var(--ease) both;
 	}
-	[data-rise]:not([data-risen]) {
-		opacity: 0.01;
-		translate: 0 var(--space-4);
+	/* Only hide what a script will reveal: with scripts off the page is the
+	   prerendered HTML and must show every section (seo 9.5). */
+	@media (scripting: enabled) {
+		[data-rise]:not([data-risen]) {
+			opacity: 0.01;
+			translate: 0 var(--space-4);
+		}
 	}
 	[data-rise] {
 		transition:

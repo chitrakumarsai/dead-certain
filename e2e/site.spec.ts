@@ -220,5 +220,8 @@ test.describe("with JavaScript disabled", () => {
 			page.getByRole("link", { name: "Pre-Flight" }).last(),
 		).toBeVisible();
 		await expect(page.getByRole("contentinfo")).toBeVisible();
+		// toBeVisible ignores opacity; nothing waits to rise without a script.
+		for (const section of await page.locator("[data-rise]").all())
+			await expect(section).toHaveCSS("opacity", "1");
 	});
 });

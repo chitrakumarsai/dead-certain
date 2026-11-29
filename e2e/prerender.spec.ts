@@ -64,3 +64,15 @@ test("a hash route is rendered afresh, not hydrated over the start page", async 
 	);
 	await expect(page.locator("#rulebook-heading")).toBeVisible();
 });
+
+test("a Pre-Flight report link is rendered afresh, not hydrated over the start page", async ({
+	page,
+}) => {
+	await page.goto(`${PRE_FLIGHT_URL}#/report?sample=dc-sample-not-ready`);
+	await expect(page.getByRole("heading", { level: 1 })).not.toHaveText(
+		PAGES[2].h1,
+	);
+	await expect(page.getByRole("heading", { level: 1 })).toContainText(
+		"dc-sample-not-ready",
+	);
+});
