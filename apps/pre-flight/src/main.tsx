@@ -1,14 +1,16 @@
 import type { FactValue, LineItem } from "@dead-certain/engine";
-import { AnswersRail, AppShell, Sheet } from "@dead-certain/ui";
+import { AnswersRail, AppShell, Sheet, Toast } from "@dead-certain/ui";
 import { StrictMode, useMemo, useState, useSyncExternalStore } from "react";
 import { createRoot } from "react-dom/client";
 import "./styles.css";
 import type { KnowledgeBase } from "@dead-certain/engine";
 import { deriveFacts } from "../collectors/derive";
 import { CHECKLIST, validateChecklists } from "./checklists";
+import { commandsFor } from "./commands";
 import { labelFor, kb as loadedKb } from "./kb";
 import { buildReport } from "./report/audit";
 import { useRun } from "./run/useRun";
+import { COPY_MARKDOWN_ID } from "./screens/CopyMarkdown";
 import { ErrorScreen } from "./screens/Errors";
 import { LoadFailure } from "./screens/LoadFailure";
 import { Report } from "./screens/Report";
@@ -35,6 +37,12 @@ function App({ kb }: { kb: KnowledgeBase }) {
 	const [open, setOpen] = useState<{ runId: number; fact: string } | null>(
 		null,
 	);
+	// A copy confirmation belongs to the run it was made on; a new run drops it (14.4).
+	const runId = run.phase === "report" ? run.runId : -1;
+	const [toast, setToast] = useState<{ runId: number; message: string } | null>(
+		null,
+	);
+	const notify = (message: string) => setToast({ runId, message });
 	const onOpen = (item: LineItem) => {
 		if (run.phase === "report") setOpen({ runId: run.runId, fact: item.fact });
 	};
@@ -115,6 +123,7 @@ function App({ kb }: { kb: KnowledgeBase }) {
 					{...(run.reopened === undefined ? {} : { reopened: run.reopened })}
 					onAnswer={(fact, value) => dispatch({ type: "answer", fact, value })}
 					onOpen={onOpen}
+					onCopied={notify}
 				/>
 			</XrayReport>
 		);
@@ -124,8 +133,21 @@ function App({ kb }: { kb: KnowledgeBase }) {
 	// footer starts below the fold and does not jump when the report replaces
 	// the steps (11.8).
 	const onRun = run.phase !== "idle" || hash.startsWith("#/report");
+	const commands = commandsFor({
+		groups: report === null ? null : report.groups.map((g) => g.title),
+		exportMarkdown: () => document.getElementById(COPY_MARKDOWN_ID)?.click(),
+		copyLink: async () => {
+			try {
+				await navigator.clipboard.writeText(location.href);
+				notify("Link copied");
+			} catch {
+				notify("Copy the link from the address bar");
+			}
+		},
+		goToGroup: (id) => document.getElementById(id)?.focus(),
+	});
 	return (
-		<AppShell appName="Pre-Flight" nav={NAV} rail={rail}>
+		<AppShell appName="Pre-Flight" nav={NAV} rail={rail} commands={commands}>
 			{onRun ? (
 				<div data-run-page className="min-h-svh">
 					{page}
@@ -133,6 +155,22 @@ function App({ kb }: { kb: KnowledgeBase }) {
 			) : (
 				page
 			)}
+			{/* On a phone a fixed toast covers the page, so it sits in the flow there (as in Claim Check). */}
+			<div className="flex justify-center pt-6 md:pointer-events-none md:fixed md:inset-x-0 md:bottom-6 md:px-4 md:pt-0">
+				<div className="pointer-events-auto">
+					<Toast
+						message={
+							toast !== null && toast.runId === runId ? toast.message : null
+						}
+						isConfirmed
+						onDismiss={() => {
+							setToast(null);
+							// Dismiss takes the focused button away; focus goes to the copy button.
+							document.getElementById(COPY_MARKDOWN_ID)?.focus();
+						}}
+					/>
+				</div>
+			</div>
 		</AppShell>
 	);
 }

@@ -14,6 +14,7 @@ import {
 } from "@dead-certain/ui";
 import { type FormEvent, useEffect, useId, useRef, useState } from "react";
 import { CHECKLIST } from "../checklists";
+import { slug } from "../commands";
 import type { ReportView } from "../report/audit";
 import { toMarkdown } from "../report/markdown";
 import { CopyMarkdown } from "./CopyMarkdown";
@@ -81,9 +82,6 @@ function ListQuestion({
 	);
 }
 
-/** An id-safe form of a group title: "Kiro usage" gives "kiro-usage" (an id with a space breaks aria-labelledby). */
-const slug = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-
 /** The sentence, with a line-break opportunity after the slash of owner/name, so it wraps there first. */
 function withSlashBreak(sentence: string, repo: string) {
 	const at = sentence.lastIndexOf(repo);
@@ -107,6 +105,7 @@ export function Report({
 	reopened,
 	onAnswer,
 	onOpen,
+	onCopied,
 }: {
 	kb: KnowledgeBase;
 	view: ReportView;
@@ -116,6 +115,8 @@ export function Report({
 	reopened?: string;
 	onAnswer: (fact: string, value: FactValue) => void;
 	onOpen: (item: LineItem, opener: HTMLElement) => void;
+	/** A copy succeeded: the app shows it in its Toast (14.4). */
+	onCopied: (message: string) => void;
 }) {
 	// The headline announces itself when its state changes; a new sentence under
 	// the same state ("2 warnings" to "1 warning") is announced here (6.3).
@@ -182,6 +183,7 @@ export function Report({
 				>
 					<h2
 						id={`group-${slug(group.title)}`}
+						tabIndex={-1}
 						className="text-sys-body font-semibold"
 					>
 						{group.title}
@@ -250,6 +252,7 @@ export function Report({
 			<div className="flex flex-col gap-4 pt-8" data-print-hide>
 				<CopyMarkdown
 					text={() => toMarkdown(view, { title: CHECKLIST.title, stamp })}
+					onCopied={onCopied}
 				/>
 				<Button variant="quiet" onClick={() => (location.hash = "#/")}>
 					Check another repository
