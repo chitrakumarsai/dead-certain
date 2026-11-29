@@ -109,10 +109,12 @@ Amended 2026-11-23 for the darkroom and lightbox redesign (`docs/redesign-propos
     - Mirror the storage exception in `lane.test.ts`; run the page in both themes and the reduced-motion project; the no-request and storage-write test allows `dc-theme` only; the head-tag build test is the `seo` spec's `seo:check` (tasks 1 to 6 there), not a second one here.
     - _Requirements: 13.1, 13.2, 13.3_
 
-- [ ] 10. Checkpoint, landing page redesign
+- [x] 10. Checkpoint, landing page redesign
   - Run `pnpm check`, `pnpm test:props`, `pnpm build`, `pnpm dc validate`, `pnpm dc golden` and `pnpm e2e`. Attach the page in both themes at the three widths and the reduced-motion X-ray. Open the pull request. Kiro reviews it against this spec.
 
 ## Notes
+
+- Review of PR #73 (Kiro, 2026-11-29, after merge): task 10 ticked. The diff removes `max-w-xl` and `max-w-md` from `Steps.tsx`, as the review of #70 required, and nothing else. CI `check` green; the PR reports `pnpm check` 1,969 passed, `pnpm e2e` 2,467 passed, `pnpm dc golden` 31 of 31. Biome on `apps/site/src/landing` is clean. Not verified: the 14 screenshots by eye and the full e2e (CI runs it).
 
 - Review of PR #27 (Kiro, 2026-11-23): tasks 9.1 to 9.5 and 9 stay unticked. Pass 1 of 9.1 (toggle through the shell) and 9.3 (steps, app cards, scaffold panel) is in, accepted in requirement 14. Open: the command menu, landing motion, SEO and OG, the footer and the 404 page, and `FeatureCard` (it does not exist yet, task 14.2).
 
