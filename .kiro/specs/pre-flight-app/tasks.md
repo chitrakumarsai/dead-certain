@@ -201,7 +201,7 @@ Amended 2026-11-23 for the darkroom and lightbox redesign (`docs/redesign-propos
   - Wire the kit's `ThemeToggle` and `CommandMenu` into `AppShell` with the items in requirement 14.3 and move copy confirmations to `Toast`.
   - Playwright: the toggle persists, the menu opens with Ctrl+K and Cmd+K, each item runs, focus returns.
   - _Requirements: 14.1 to 14.6_
-- [ ] 23. Start screen and steps
+- [x] 23. Start screen and steps
   - Restyle the start screen, the sample buttons and the steps in both themes. Replace `md:pt-20` on the start section (line 65 of `Start.tsx`), which is not a spacing token and emits no CSS, with `md:pt-16` (64 px), and check the desktop gap against the 1280 px screenshot (found at the review of PR #33; ui-kit requirement 39). The form wrapper's `pt-10` was fixed to `pt-8` in PR #33. `preflight-journey` start steps pass unchanged and repeat in the light theme.
   - _Requirements: 15.1, 15.4_
 - [ ] 24. Report and checks
@@ -215,6 +215,7 @@ Amended 2026-11-23 for the darkroom and lightbox redesign (`docs/redesign-propos
   - _Requirements: 15.4, 16.1_
 - [ ] 27. Cross-cutting tests in both themes
   - From the review of PR #49: add the Pre-Flight twin of `claim-check-verdict.spec.ts`'s focus test. Open a report link, check that the focused headline draws no ring (`outline-style: none`), press Tab and check that the next control does (`ringShows`). The kit rule (ui-kit 1.9) already covers Pre-Flight's headings.
+  - From the review of PR #56, accepted into this task at the review of PR #58: add the tests for the refused-clipboard link (the toast says "Copy the link from the address bar" and shows no success icon), for a new run clearing the toast, and for the toast at 390 and 320 px covering neither the copy button nor the last line with no sideways scroll (the Claim Check test in `claim-check-commands.spec.ts` is the model).
   - Run the a11y, keyboard and refusals specs in both themes. Change the privacy test to allow the `dc-theme` write and nothing else. Update the refusals scan to the narrowed list. Re-check the budgets.
   - _Requirements: 16.1 to 16.4_
 - [ ] 28. Checkpoint, Pre-Flight redesign
