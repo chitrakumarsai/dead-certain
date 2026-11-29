@@ -218,7 +218,7 @@ Amended 2026-11-23 for the darkroom and lightbox redesign (`docs/redesign-propos
   - From the review of PR #56, accepted into this task at the review of PR #58: add the tests for the refused-clipboard link (the toast says "Copy the link from the address bar" and shows no success icon), for a new run clearing the toast, and for the toast at 390 and 320 px covering neither the copy button nor the last line with no sideways scroll (the Claim Check test in `claim-check-commands.spec.ts` is the model).
   - Run the a11y, keyboard and refusals specs in both themes. Change the privacy test to allow the `dc-theme` write and nothing else. Update the refusals scan to the narrowed list. Re-check the budgets.
   - _Requirements: 16.1 to 16.4_
-- [ ] 28. Checkpoint, Pre-Flight redesign
+- [x] 28. Checkpoint, Pre-Flight redesign
   - Run `pnpm check`, `pnpm test:props`, `pnpm build`, `pnpm dc validate`, `pnpm dc golden` and `pnpm e2e`. Attach every screen in both themes at the three widths and the reduced-motion X-ray. Open the pull request. Kiro reviews it against this spec.
 
 ## Notes
