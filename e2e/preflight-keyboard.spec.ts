@@ -1,4 +1,4 @@
-import { tabTo } from "./keyboard";
+import { ringShows, tabTo } from "./keyboard";
 import { expect, test } from "./kit-fixtures";
 import {
 	openPreflight,
@@ -48,4 +48,16 @@ test("start to report, an inline answer, the X-ray and the export, with no point
 	expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(
 		/^# .* in `chitrakumarsai\/dead-certain`/,
 	);
+});
+
+// From the review of PR #49, the twin of claim-check-verdict's focus test: the
+// headline the app focuses for screen readers draws no ring; Tab still shows one.
+test("an opened report link focuses the headline with no ring, and Tab still shows one", async ({
+	page,
+}) => {
+	await openPreflight(page, "#/report?sample=dc-sample-not-ready");
+	await expect(summary(page)).toBeFocused();
+	await expect(summary(page)).toHaveCSS("outline-style", "none");
+	await page.keyboard.press("Tab");
+	expect(await ringShows(page)).toBe(true);
 });
