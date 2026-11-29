@@ -207,7 +207,7 @@ Amended 2026-11-23 for the darkroom and lightbox redesign (`docs/redesign-propos
 - [x] 24. Report and checks
   - Restyle the Report in each state, the summary, the check groups, `CheckRow` and the inline question in both themes with the dark state colours.
   - _Requirements: 15.1, 15.2, 15.3, 15.4_
-- [ ] 25. X-ray, export and errors
+- [x] 25. X-ray, export and errors
   - Restyle the open X-ray (film material), the Markdown export and each error screen in both themes. The reduced-motion develop still passes.
   - _Requirements: 15.1, 15.2_
 - [ ] 26. Journeys in both themes
