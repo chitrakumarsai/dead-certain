@@ -183,3 +183,18 @@ test("the 404 page has its heading and the link home", async ({ page }) => {
 		page.getByRole("link", { name: "Go to the Dead Certain home page" }),
 	).toHaveAttribute("href", "/dead-certain/");
 });
+
+// Review of PR #70: printing from the top, before any section has risen,
+// still prints the steps at full opacity (7.9). No scroll first, on purpose.
+test("printing before scrolling prints every section at rest", async ({
+	page,
+}) => {
+	await page.goto("./");
+	await page.emulateMedia({ media: "print" });
+	for (const section of await page.locator("[data-rise]").all()) {
+		await expect(section).toHaveCSS("opacity", "1");
+		await expect(section).toHaveCSS("translate", "none");
+	}
+	for (const card of await page.locator("[data-tilt]").all())
+		await expect(card).toHaveCSS("transform", "none");
+});

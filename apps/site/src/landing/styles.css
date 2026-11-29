@@ -54,3 +54,15 @@
 		transform: none;
 	}
 }
+
+/* Print shows every section at rest, risen or not, and untilted (7.9). Same
+   selectors as above, later in the file, so these win. */
+@media print {
+	[data-rise]:not([data-risen]) {
+		opacity: 1;
+		translate: none;
+	}
+	[data-tilt] {
+		animation: none;
+	}
+}
