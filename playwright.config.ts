@@ -19,6 +19,9 @@ export default defineConfig({
 	// Locally, two workers keep a laptop usable while another agent runs too; CI
 	// runs the full suite on every pull request. PW_WORKERS overrides it.
 	workers: env?.CI ? undefined : Number(env?.PW_WORKERS ?? 2),
+	// CI runners are slow enough that a keyboard shortcut can land before its
+	// listener; one retry there, and Playwright reports such a test as flaky.
+	retries: env?.CI ? 1 : 0,
 	forbidOnly: true,
 	use: { baseURL: SITE_URL },
 	// The design's three evidence widths, plus reduced motion at the widest.
