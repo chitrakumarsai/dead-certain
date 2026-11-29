@@ -197,7 +197,7 @@ This plan builds Pre-Flight (`apps/pre-flight`) in TypeScript strict mode. The o
 
 Amended 2026-11-23 for the darkroom and lightbox redesign (`docs/redesign-proposal.md`, approved by the human on 2026-11-23: JSON-LD Organization, no new dependencies). Implemented by **Claude Code lane. Not implemented in the Kiro session that wrote this.** Depends on `ui-kit` tasks 12 to 14. Run last, after the Claim Check redesign (its tasks 17 to 22), one at a time, in this order. Branch `cc/phase6-pre-flight-redesign`. Each task ends with Task_Evidence in both themes (screenshots at 390, 768 and 1280 px, a clean console, zero axe violations, `pnpm check`). Do not touch `apps/pre-flight/{kb,rulebook,golden}`.
 
-- [ ] 22. Theme, shell and command menu
+- [x] 22. Theme, shell and command menu
   - Wire the kit's `ThemeToggle` and `CommandMenu` into `AppShell` with the items in requirement 14.3 and move copy confirmations to `Toast`.
   - Playwright: the toggle persists, the menu opens with Ctrl+K and Cmd+K, each item runs, focus returns.
   - _Requirements: 14.1 to 14.6_
@@ -224,6 +224,7 @@ Amended 2026-11-23 for the darkroom and lightbox redesign (`docs/redesign-propos
 
 - Review of PR #27 (Kiro, 2026-11-23): tasks 22 to 28 stay unticked. The start screen is restyled (accepted, requirement 17, with one copy change requested for the second tile's text). Open: the command menu and `Toast` (22), the steps and sample buttons (23), the Report, checks and inline question (24), the X-ray, export and errors (25), the journeys (26), the specs in both themes at all three widths (27).
 
+- Review of PR #56 (Kiro, 2026-11-28), follow-ups for task 23 or 28, not blocking: the toast's success icon and pulse (`isConfirmed`) also show on "Copy the link from the address bar", a failure message, so pass `isConfirmed` only when the copy worked; the menu item "Export the report as Markdown" copies to the clipboard and the button is "Copy report as Markdown", so use one name (requirement 11.5); add tests for the clipboard-refused link, a new run clearing the toast, and the toast at 390 and 320 px (the Claim Check test in `claim-check-commands.spec.ts` is the model).
 - Tasks marked `*` are property tests. Run them with the task before them, not later.
 - Questions that block a task: open questions 1 and 2 block task 7. The goal, the recording run, the snapshot repositories and the missing replay link are decided.
 - If Phase 2 is late, tasks 1 to 6 and 10 can proceed against the small test knowledge base. It was not needed: the real knowledge base existed at task 6. Keep it only for cases the real one does not cover.
