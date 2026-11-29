@@ -21,7 +21,7 @@ Scope: the five page keys (`home`, `claimCheck`, `preFlight`, `kit`, `notFound`)
 
 - **Site_Config**: The module `packages/ui/src/site.ts`: `ORIGIN`, `BASE`, `REPO`, the `PageSeo` type, `PAGES`, `absolute` and the pure JSON-LD builders. It imports nothing.
 - **Page_Key**: One of `home`, `claimCheck`, `preFlight`, `kit`, `notFound`.
-- **Indexable_Page**: A page whose `PageSeo.index` is true: `home`, `claimCheck`, `preFlight`, and the two rulebook pages once task 14 adds them.
+- **Indexable_Page**: A page whose `PageSeo.index` is true: `home`, `claimCheck`, `preFlight`, and, were requirement 10 built, the two rulebook pages (dropped, so none today).
 - **Seo_Head**: The Vite plugin `seoHead(pageKey)` in `scripts/seo-vite.ts`. It writes the head tags through `transformIndexHtml`.
 - **Structured_Data**: The single `application/ld+json` script of a page.
 - **OG_Image**: A 1200 by 630 PNG under `apps/site/public/og/`.
@@ -155,7 +155,9 @@ Scope: the five page keys (`home`, `claimCheck`, `preFlight`, `kit`, `notFound`)
 7. THE existing budgets (landing requirements 9.1 to 9.3 and the apps' budgets) SHALL still hold. THE `h1` blur-in starts at opacity 0.01 (ui-kit 35.3). Lighthouse SHALL be run once by hand on the prerendered landing page and its LCP element and mobile performance score (95 or above) recorded in the pull request. No Lighthouse run is added to CI.
 8. THE Seo_Check SHALL, from this task on, also require exactly one `<h1>` and non-empty `#root` in each prerendered page.
 
-### Requirement 10: Static rulebook pages
+### Requirement 10: Static rulebook pages (Dropped)
+
+> **Dropped** by the human's decision, 2026-11-29. Tasks 14 and 15 are not built, and the spec is complete without them. The text below stays as a target with no task. `claim-check/policy/` and `pre-flight/checklist/` are not Indexable_Pages.
 
 **User Story:** As a person searching for what a health policy or a repository checklist says, I want the rulebook as a page, so that I can read and find it without running the app.
 

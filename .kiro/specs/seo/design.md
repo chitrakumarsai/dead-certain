@@ -89,7 +89,7 @@ export function sitemapXml(entries: { key: PageKey; lastmod?: string }[]): strin
 export function robotsTxt(): string;
 ```
 
-`absolute` throws on a hash or query so the rule in requirement 1.4 is enforced where the URL is made, not only checked afterwards. The rulebook pages (task 14) add two keys, `policy` and `checklist`, to `PageKey`.
+`absolute` throws on a hash or query so the rule in requirement 1.4 is enforced where the URL is made, not only checked afterwards. The rulebook pages (task 14, dropped) would add two keys, `policy` and `checklist`, to `PageKey`.
 
 ### Seo_Head
 
@@ -147,7 +147,9 @@ The landing page's Hero verdict is computed on the server by the same `audit` ca
 
 **Why the hash decides the root call.** The server never sees a hash. A visitor who opens `#/report?repo=…` gets a client render of the start markup that does not match the report, so `createRoot` replaces it. Reports and verdicts are never prerendered, which is also why no private repository name can reach a built file.
 
-### Static rulebook pages
+### Static rulebook pages (Dropped)
+
+> Dropped by the human's decision, 2026-11-29 (requirement 10, tasks 14 and 15). Kept as a record of the design.
 
 `apps/claim-check/src/screens/Rulebook.tsx` and its Pre-Flight counterpart already render the clauses from the compiled knowledge base. Task 14 extracts the clause list into a component both the screen and the static page use, renders the static page with the prerender step, and adds two keys to `PAGES`. The static page's content is the screen's content, so they cannot disagree.
 

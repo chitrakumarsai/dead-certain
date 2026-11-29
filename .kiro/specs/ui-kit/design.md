@@ -697,6 +697,7 @@ interface AppShellProps {
 - The skip link is visually hidden until focused; focused, it is at least 44 px tall and wide. It moves focus to `<main>` without changing the URL hash. A shared `useMediaQuery` hook (`packages/ui/src/useMediaQuery.ts`) drives the responsive switches. Below 1024 px the rail stacks above the content.
 - The gallery shows the shell on its own page, `apps/site/kit/shell.html`, in three iframes (desktop with rail, phone with menu closed, phone with menu open). The shell page is axe-checked on its own at every width.
 - Phone: nav sits behind a menu button (Radix Collapsible) labelled "Menu". The menu closes on Escape and on navigation.
+- Both header rows are in the markup, so a prerendered page shows the right one before scripts run: the phone row has `md:hidden`, the desktop row `max-md:hidden`. Only the desktop row mounts a `CommandMenu` while `useMediaQuery` is false, so Ctrl+K has one listener (accepted 2026-11-30, from seo PR #75; the old JS switch caused a 0.22 layout shift at 390 px).
 - Hosts the single polite `LiveRegion` and the `useAnnounce()` hook.
 - The footer joke is the only humor in the kit besides a 404 page (not in this spec). The verdict area never jokes.
 
