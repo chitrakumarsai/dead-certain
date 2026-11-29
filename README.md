@@ -109,6 +109,8 @@ Nothing in the spec is left undone. Two cases are tested only in unit tests, bec
 
 Pre-Flight checks a public GitHub repository against a submission checklist of nine checks (R-01 to R-09). Each check passes, fails or waits for your answer, with the rule and the evidence behind it, and "Why" opens its proof. A facts-only collector reads the repository; the same deterministic engine as Claim Check decides. The demo video's length cannot be read from GitHub, so Pre-Flight asks for it, and asks anything else it cannot see.
 
+It has a dark and a light theme, and Ctrl+K (Cmd+K on a Mac) opens a menu to audit another repository, copy the report as Markdown, copy the link to the report, jump to a check group or open a sample.
+
 ### Getting started
 
 ```sh
@@ -128,7 +130,7 @@ A live run makes four unauthenticated requests to `api.github.com`, one after an
 3. `GET /repos/{owner}/{name}/contents/.gitignore`: whether `.kiro` is ignored.
 4. `GET /repos/{owner}/{name}/readme`: whether the README has run instructions.
 
-No token, cookie or storage is used. GitHub allows 60 such requests an hour per browser; when that runs out, Pre-Flight says when to try again and offers the samples, which make no request.
+No token or cookie is used. The only thing stored is your theme choice, in `dc-theme`. GitHub allows 60 such requests an hour per browser; when that runs out, Pre-Flight says when to try again and offers the samples, which make no request.
 
 ### Samples and recorded responses
 
