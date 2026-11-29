@@ -1,36 +1,83 @@
-# dead-certain
+# Dead Certain
 
-## Add a third app
+**LLMs guess. The dead are certain.**
 
-The two apps below are built on a skeleton you can reuse. These three commands make a new consultation app called `my-app` (use your own name: lower case, digits and hyphens):
+Dead Certain is a small expert-system skeleton with two working apps on it. An LLM writes the rules from a rulebook once, at build time, and a person reviews them. At run time a deterministic engine in the browser makes every decision and shows the proof behind it. No LLM runs at run time, and there is no backend, account or analytics.
 
-```sh
-pnpm install
-pnpm new-app my-app
-pnpm install
+**Try it:** [chitrakumarsai.github.io/dead-certain](https://chitrakumarsai.github.io/dead-certain/)
+
+| App | What it does |
+| --- | --- |
+| [Claim Check](https://chitrakumarsai.github.io/dead-certain/claim-check/) | Asks only the questions that matter, then shows how much of a hospital bill a sample health policy pays, each deduction and the clause behind it. |
+| [Pre-Flight](https://chitrakumarsai.github.io/dead-certain/pre-flight/) | Reads a public GitHub repository and checks it against a submission checklist: pass, fail or "needs your answer" for each item, with its evidence. |
+
+In both apps, "See why" opens the X-ray of any line: the rules that fired, the facts they used and the clause each rule cites. A verdict link keeps the answers in its URL fragment, so the same link always gives the same verdict.
+
+## How it works
+
+```text
+rulebook (Markdown, numbered clauses)
+  → Kiro's knowledge-engineer agent writes rules as YAML, and a person reviews each one against its clause
+  → pnpm dc validate / dc build: Zod checks, static checks and golden scenarios, then compiles to JSON
+  → the app ships the JSON; the engine (packages/engine, no runtime dependencies) decides in the browser
 ```
 
-`pnpm new-app` copies `templates/app` to `apps/my-app` and its smoke test to `e2e/my-app-smoke.spec.ts`. It edits three shared files: `playwright.config.ts` gets the app's address and preview server, `.github/workflows/ci.yml` gets the steps that compile the app's rules and publish it, and `packages/ui/src/site.ts` gets the app's search entry, which stays out of search results until you set `index: true`. The second `pnpm install` adds the new app to the workspace. Commit `pnpm-lock.yaml` with the app, because CI installs with a frozen lockfile.
+The engine asks for a fact only when the answer could change the verdict, and it builds a proof tree for every value it derives. The same engine runs behind an MCP server, so an agent can consult a knowledge base without a browser.
 
-The new app works at once. It runs a toy rulebook, the fine for a late library book: a few questions, a result, each line with its rule and clause, and "See why" for the proof.
+## Getting started
 
-### Run it
+You need Node 22 (see `.nvmrc`) and pnpm 10.9.0 (`corepack enable` sets it up).
 
 ```sh
-pnpm --filter @dead-certain/my-app dev
+git clone https://github.com/chitrakumarsai/dead-certain.git
+cd dead-certain
+pnpm install
+pnpm build     # compiles both knowledge bases and builds every app
 ```
 
-The dev server prints the address, `http://localhost:5173/dead-certain/my-app/`.
+Run one app in development:
 
-### Replace the rules
+```sh
+pnpm --filter @dead-certain/claim-check dev
+pnpm --filter @dead-certain/pre-flight dev
+pnpm --filter @dead-certain/site dev       # landing page and component gallery
+```
 
-1. Write your rulebook in `apps/my-app/rulebook/`, with numbered clauses.
-2. Run Kiro's `knowledge-engineer` agent with the prompt in section 12 of the build plan, with `apps/my-app` in place of `apps/claim-check` and the golden scenarios in `apps/my-app/golden/`.
-3. Review every rule against its clause.
-4. Run `pnpm dc validate apps/my-app`, `pnpm dc build apps/my-app` and `pnpm dc golden apps/my-app`.
-5. Set `verdictGoal` in `apps/my-app/src/config.ts` to your goal. It is the one file that names a fact.
+Each dev server prints its address. For browser tests, install Playwright's browsers once with `pnpm exec playwright install chromium`.
 
-The site does not link to the new app on its own. Add the link by hand in `apps/site/index.html`, beside the other apps.
+## Commands
+
+| Command | Does |
+| --- | --- |
+| `pnpm check` | Biome lint and format check, `tsc`, unit and property tests |
+| `pnpm test:props` | Property tests only (fast-check, files named `*.props.test.ts`) |
+| `pnpm e2e` | Playwright end-to-end, keyboard and axe accessibility tests, at 390, 768 and 1280 px and in both themes |
+| `pnpm build` | Builds every app |
+| `pnpm dc validate`, `pnpm dc build`, `pnpm dc golden` | Knowledge-base checks, compile and golden scenarios, for every app or for the path given |
+| `pnpm new-app <name>` | Makes a new app from the skeleton (see below) |
+| `pnpm record:snapshots` | Re-records Pre-Flight's GitHub responses (maintainers only) |
+| `pnpm seo:check` | Checks the built site's titles, descriptions and sitemap |
+
+CI runs `pnpm check`, `pnpm dc validate`, `pnpm dc golden` and `pnpm e2e` on every pull request, then builds the site and runs `pnpm seo:check`. A second job runs the README's "Add a third app" commands on a fresh copy whenever the skeleton or this README changes. The site is published to GitHub Pages from `main`.
+
+## Repository layout
+
+```text
+packages/engine     deterministic inference engine and proofs (zero runtime dependencies)
+packages/kb-tools   YAML loader, validator and the dc command
+packages/mcp        MCP server over the engine
+packages/ui         design tokens and React components shared by every app
+apps/claim-check    app 1: rulebook/, kb/, src/
+apps/pre-flight     app 2: rulebook/, kb/, src/, collectors/
+apps/site           landing page and component gallery
+templates/app       source for pnpm new-app
+e2e                 Playwright tests and golden scenarios
+.kiro               Kiro specs, steering, hooks and agents
+```
+
+## How it was built
+
+Two coding agents built it, each in its own lane. Kiro owns the specs (`.kiro/specs`), the engine, kb-tools, the MCP server and the knowledge bases. Claude Code owns the interface kit, the apps' source, the tests and CI. Every Claude Code task is reviewed by Kiro against its spec on the pull request, and Kiro logs each session in `docs/kiro-log.md`. The shared rules are in `AGENTS.md`.
 
 ## Claim Check
 
@@ -95,6 +142,38 @@ The samples and the collector's tests use real GitHub responses saved in `apps/p
 
 Nothing in the spec is left undone. No sample is ready as it stands: the demo video length can never be read from GitHub, so a report is at best undecided until you answer it. The sample of this repository asks only that, and answering under 180 seconds makes it ready.
 
+## Add a third app
+
+The two apps below are built on a skeleton you can reuse. These three commands make a new consultation app called `my-app` (use your own name: lower case, digits and hyphens):
+
+```sh
+pnpm install
+pnpm new-app my-app
+pnpm install
+```
+
+`pnpm new-app` copies `templates/app` to `apps/my-app` and its smoke test to `e2e/my-app-smoke.spec.ts`. It edits three shared files: `playwright.config.ts` gets the app's address and preview server, `.github/workflows/ci.yml` gets the steps that compile the app's rules and publish it, and `packages/ui/src/site.ts` gets the app's search entry, which stays out of search results until you set `index: true`. The second `pnpm install` adds the new app to the workspace. Commit `pnpm-lock.yaml` with the app, because CI installs with a frozen lockfile.
+
+The new app works at once. It runs a toy rulebook, the fine for a late library book: a few questions, a result, each line with its rule and clause, and "See why" for the proof.
+
+### Run it
+
+```sh
+pnpm --filter @dead-certain/my-app dev
+```
+
+The dev server prints the address, `http://localhost:5173/dead-certain/my-app/`.
+
+### Replace the rules
+
+1. Write your rulebook in `apps/my-app/rulebook/`, with numbered clauses.
+2. Run Kiro's `knowledge-engineer` agent with the prompt in section 12 of the build plan, with `apps/my-app` in place of `apps/claim-check` and the golden scenarios in `apps/my-app/golden/`.
+3. Review every rule against its clause.
+4. Run `pnpm dc validate apps/my-app`, `pnpm dc build apps/my-app` and `pnpm dc golden apps/my-app`.
+5. Set `verdictGoal` in `apps/my-app/src/config.ts` to your goal. It is the one file that names a fact.
+
+The site does not link to the new app on its own. Add the link by hand in `apps/site/index.html`, beside the other apps.
+
 ## MCP server
 
 `packages/mcp` is a Model Context Protocol server over the same engine. An agent such as Kiro can run a knowledge base and read its proofs without opening a browser. It is read-only (it never writes a file), makes no network call and has no LLM in it: every answer comes from the deterministic engine.
@@ -143,3 +222,7 @@ Example: `consult` on `claim-check/policy` with no answers.
 ```
 
 Money is an integer in minor units. With all of golden scenario `G-01` the result is `status: "verdict"`, `payable` 13200000 and `outcome` `reduced`.
+
+## Licence
+
+MIT. See `LICENSE`.
