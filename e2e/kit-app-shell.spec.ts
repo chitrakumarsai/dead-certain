@@ -38,7 +38,9 @@ test("landmarks, the current page, the default footer and one live region", asyn
 	await expect(page.locator('nav a[aria-current="page"]:visible')).toHaveText(
 		"Claim check",
 	);
-	await expect(page.locator('nav a[aria-current="page"]:visible')).toHaveCount(1);
+	await expect(page.locator('nav a[aria-current="page"]:visible')).toHaveCount(
+		1,
+	);
 	await expectNoAxeViolations(page);
 });
 
