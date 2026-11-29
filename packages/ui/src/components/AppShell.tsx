@@ -66,7 +66,7 @@ function PhoneMenu({
 	return (
 		<Collapsible.Root open={isOpen} onOpenChange={setOpen} asChild>
 			{/* biome-ignore lint/a11y/noStaticElementInteractions: Escape anywhere in the open menu closes it. */}
-			<div onKeyDown={closeOnEscape}>
+			<div onKeyDown={closeOnEscape} className="md:hidden">
 				<div className="flex items-center gap-2">
 					{brand}
 					<span className="flex-1" />
@@ -134,17 +134,17 @@ function Frame({
 			</a>
 			<header className="border-b border-border-subtle px-4 py-2 md:px-6">
 				<div className="mx-auto w-full max-w-page">
-					{isPhone ? (
-						<PhoneMenu nav={nav} brand={brand} commands={items} />
-					) : (
-						<div className="flex flex-wrap items-center gap-x-2 gap-y-2">
-							{brand}
-							<span className="flex-1" />
-							<NavList nav={nav} onNavigate={() => undefined} />
-							<CommandMenu items={items} />
-							<ThemeToggle />
-						</div>
-					)}
+					{/* Both rows are in the markup and CSS picks one, so a prerendered
+					    page shows the right header before scripts run (seo 9.4). */}
+					<PhoneMenu nav={nav} brand={brand} commands={items} />
+					<div className="flex flex-wrap items-center gap-x-2 gap-y-2 max-md:hidden">
+						{brand}
+						<span className="flex-1" />
+						<NavList nav={nav} onNavigate={() => undefined} />
+						{/* One menu owns the Ctrl+K listener: the phone menu's, on phones. */}
+						{!isPhone && <CommandMenu items={items} />}
+						<ThemeToggle />
+					</div>
 				</div>
 			</header>
 			{/* Below 1024 px the rail is a disclosure above the content. */}

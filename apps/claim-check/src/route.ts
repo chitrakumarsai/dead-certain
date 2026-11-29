@@ -21,5 +21,12 @@ const subscribe = (onChange: () => void) => {
 };
 
 export function useRoute(): Route {
-	return parseRoute(useSyncExternalStore(subscribe, () => location.hash));
+	return parseRoute(
+		useSyncExternalStore(
+			subscribe,
+			() => location.hash,
+			// The build prerenders the start route only (seo 9.3).
+			() => "",
+		),
+	);
 }

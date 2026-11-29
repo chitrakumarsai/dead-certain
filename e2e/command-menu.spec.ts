@@ -37,13 +37,16 @@ test("the trigger follows the navigation and precedes the theme toggle, at 44 px
 		.locator("header")
 		.locator("a, button")
 		.evaluateAll((all) =>
-			all.map((el) =>
-				el.hasAttribute("data-command-trigger")
-					? "trigger"
-					: el.textContent?.includes("Switch to")
-						? "toggle"
-						: "link",
-			),
+			// The header holds both rows; CSS shows one (AppShell, seo 9.4).
+			all
+				.filter((el) => el.checkVisibility())
+				.map((el) =>
+					el.hasAttribute("data-command-trigger")
+						? "trigger"
+						: el.textContent?.includes("Switch to")
+							? "toggle"
+							: "link",
+				),
 		);
 	expect(order.slice(-2)).toEqual(["trigger", "toggle"]);
 	expect(order.slice(0, -2).every((kind) => kind === "link")).toBe(true);

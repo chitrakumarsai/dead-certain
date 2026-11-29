@@ -14,6 +14,7 @@ import {
 import {
 	checkManifest,
 	checkPage,
+	checkPrerendered,
 	checkRobots,
 	checkSitemap,
 } from "./seo-check.ts";
@@ -195,4 +196,27 @@ test("an og:image with no built file is reported", () => {
 			}),
 		),
 	).toContain("link");
+});
+
+test("a prerendered page needs one h1, not counting noscript, and a filled #root (seo 9.8)", () => {
+	const page = (root: string, noscript = "") =>
+		`<body>${noscript}<div id="root">${root}</div></body>`;
+	expect(
+		checkPrerendered(page("<main><h1>A</h1></main>"), "index.html"),
+	).toEqual([]);
+	expect(
+		checkPrerendered(
+			page("<main><h1>A</h1></main>", "<noscript><h1>B</h1></noscript>"),
+			"index.html",
+		),
+	).toEqual([]);
+	expect(checkPrerendered(page(""), "index.html").map((i) => i.rule)).toEqual([
+		"one h1",
+		"prerender",
+	]);
+	expect(
+		checkPrerendered(page("<h1>A</h1><h1>B</h1>"), "index.html").map(
+			(i) => i.detail,
+		),
+	).toEqual(["found 2"]);
 });

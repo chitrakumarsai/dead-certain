@@ -207,6 +207,29 @@ export function checkPage(
 }
 
 /** The sitemap lists exactly the indexable pages, each with a built file (requirement 8.3). */
+/** Built pages the build prerenders (seo 9.8). */
+export const PRERENDERED: ReadonlySet<string> = new Set([
+	"index.html",
+	"claim-check/index.html",
+	"pre-flight/index.html",
+]);
+
+/** A prerendered page has exactly one h1, not counting <noscript>, and a non-empty #root (seo 9.8). */
+export function checkPrerendered(html: string, builtPath: string): Item[] {
+	const items: Item[] = [];
+	const visible = html.replace(/<noscript>[\s\S]*?<\/noscript>/g, "");
+	const h1s = visible.match(/<h1[\s>]/g)?.length ?? 0;
+	if (h1s !== 1)
+		items.push({ page: builtPath, rule: "one h1", detail: `found ${h1s}` });
+	if (!/<div id="root">\s*<[^/\s]/.test(html))
+		items.push({
+			page: builtPath,
+			rule: "prerender",
+			detail: "#root is empty",
+		});
+	return items;
+}
+
 export function checkSitemap(
 	xml: string,
 	exists: (builtPath: string) => boolean,
@@ -301,6 +324,7 @@ function main(): number {
 		.sort())
 		items.push(
 			...checkPage(read(path), pageKeyFor(path), path, { colours, exists }),
+			...(PRERENDERED.has(path) ? checkPrerendered(read(path), path) : []),
 		);
 	for (const path of [...files.keys()].filter((p) =>
 		p.endsWith("manifest.webmanifest"),

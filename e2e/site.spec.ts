@@ -198,3 +198,27 @@ test("printing before scrolling prints every section at rest", async ({
 	for (const card of await page.locator("[data-tilt]").all())
 		await expect(card).toHaveCSS("transform", "none");
 });
+
+// seo 9.5: the built page carries its content, so it reads with scripts off.
+test.describe("with JavaScript disabled", () => {
+	test.use({ javaScriptEnabled: false });
+	test("the page shows the headline, the verdict, the steps and the app links", async ({
+		page,
+	}) => {
+		await page.goto("./");
+		await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+			"LLMs guess. The dead are certain.",
+		);
+		await expect(page.locator("#hero-verdict")).toContainText("will be paid");
+		await expect(page.locator("#steps-heading")).toBeVisible();
+		for (const name of ["The rulebook", "The rules", "The verdict"])
+			await expect(page.getByRole("heading", { level: 3, name })).toBeVisible();
+		await expect(
+			page.getByRole("link", { name: "Claim Check" }).last(),
+		).toBeVisible();
+		await expect(
+			page.getByRole("link", { name: "Pre-Flight" }).last(),
+		).toBeVisible();
+		await expect(page.getByRole("contentinfo")).toBeVisible();
+	});
+});
