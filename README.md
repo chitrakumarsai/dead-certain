@@ -8,7 +8,7 @@ Dead Certain is a small expert-system skeleton with two working apps on it. An L
 
 | App | What it does |
 | --- | --- |
-| [Claim Check](https://chitrakumarsai.github.io/dead-certain/claim-check/) | Asks only the questions that matter, then shows how much of a hospital bill a sample health policy pays, each deduction and the clause behind it. |
+| [Claim Check](https://chitrakumarsai.github.io/dead-certain/claim-check/) | Asks only the questions that matter, then shows how much of a hospital bill a fictional sample health policy pays, each deduction and the clause behind it. |
 | [Pre-Flight](https://chitrakumarsai.github.io/dead-certain/pre-flight/) | Reads a public GitHub repository and checks it against a submission checklist: pass, fail or "needs your answer" for each item, with its evidence. |
 
 In both apps, "See why" opens the X-ray of any line: the rules that fired, the facts they used and the clause each rule cites. A verdict link keeps the answers in its URL fragment, so the same link always gives the same verdict.
@@ -81,7 +81,7 @@ Two coding agents built it, each in its own lane. Kiro owns the specs (`.kiro/sp
 
 ## Claim Check
 
-Claim Check works out how much of a hospital bill a sample health policy pays. It asks one question at a time, only the ones that matter, and then shows the amount paid, each deduction and the clause behind it. "See why" opens the proof of any line: the rules that fired, the facts they used and the clause each rule cites. The policy is written for this project; no real insurer's document is used.
+Claim Check works out how much of a hospital bill a sample health policy pays. It asks one question at a time, only the ones that matter, and then shows the amount paid, each deduction and the clause behind it. "See why" opens the proof of any line: the rules that fired, the facts they used and the clause each rule cites. The policy is fictional: it was written for this project, it is not a real insurance product, and it does not follow any insurer's wording.
 
 The rules come from `apps/claim-check/kb/policy.yaml`, compiled at build time. A deterministic engine decides in the browser. Nothing is sent anywhere. The only thing stored is your theme choice, in `dc-theme`; your answers live in the link.
 
